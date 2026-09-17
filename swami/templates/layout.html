@@ -63,7 +63,7 @@
                 <ul class="side-nav">
 
                     <li class="side-nav-item">
-                        <a href="index.html" class="side-nav-link">
+                        <a href="{% url 'dealership:home' %}" class="side-nav-link">
                             <span class="menu-icon"><i class="ti ti-dashboard"></i></span>
                             <span class="menu-text"> Dashboard </span>
                             <span class="badge bg-success rounded-pill">5</span>
@@ -73,9 +73,9 @@
                     <li class="side-nav-title mt-2">Apps & Pages</li>
 
                     <li class="side-nav-item">
-                        <a href="apps-chat.html" class="side-nav-link">
+                        <a href="{% url 'dealership:branches' %}" class="side-nav-link">
                             <span class="menu-icon"><i class="ti ti-message-filled"></i></span>
-                            <span class="menu-text"> Chat </span>
+                            <span class="menu-text"> Branch </span>
                         </a>
                     </li>
 

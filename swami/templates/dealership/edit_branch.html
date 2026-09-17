@@ -1,0 +1,136 @@
+{% extends "../layout.html" %}
+{% block content %}
+
+<div class="page-content">
+
+    <div class="page-container">
+
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">Edit Branch</h4>
+            </div>
+
+            <div class="text-end">
+                <ol class="breadcrumb m-0 py-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Boron</a></li>
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Branches</a></li>
+                    <li class="breadcrumb-item active">Edit Branch</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex align-items-center">
+                        <h4 class="header-title">Branch Information</h4>
+                    </div>
+
+                    <div class="card-body">
+                        <p class="text-muted">
+                            Update the details below to edit the branch. Fields marked with <span class="text-danger">*</span> are required.
+                        </p>
+                        <form method="post" action="">
+                            {% csrf_token %}
+                            <div class="row">
+                                <!-- Left Column -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label for="dealership" class="form-label">Dealership <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="dealership" name="dealership_id" required>
+                                            <option value="" disabled>Select Dealership</option>
+                                            {% for dealership in dealerships %}
+                                                <option value="{{ dealership.id }}"
+                                                    {% if dealership.id == branch.dealership_id.id %}selected{% endif %}>
+                                                    {{ dealership.name }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="branch_name" class="form-label">Branch Name <span class="text-danger">*</span></label>
+                                        <input type="text" id="branch_name" name="name" class="form-control"
+                                               value="{{ branch.name }}" placeholder="Enter branch name" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="branch_code" class="form-label">Branch Code <span class="text-danger">*</span></label>
+                                        <input type="text" id="branch_code" name="branch_code" class="form-control"
+                                               value="{{ branch.branch_code }}" placeholder="Enter branch code" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="branch_phone" class="form-label">Phone <span class="text-danger">*</span></label>
+                                        <input type="tel" id="branch_phone" name="phone" class="form-control"
+                                               value="{{ branch.phone }}" placeholder="Enter phone number" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="branch_email" class="form-label">Email <span class="text-danger">*</span></label>
+                                        <input type="email" id="branch_email" name="email" class="form-control"
+                                               value="{{ branch.email }}" placeholder="Enter email address" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="branch_password" class="form-label">Password</label>
+                                        <input type="password" id="branch_password" name="password" class="form-control"
+                                               value="{{ branch.password }}" placeholder="Enter password">
+                                        <span class="help-block"><small class="text-muted">Leave as-is to keep the current password.</small></span>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label for="branch_address" class="form-label">Address <span class="text-danger">*</span></label>
+                                        <textarea class="form-control" id="branch_address" name="address" rows="3"
+                                                  placeholder="Enter full address" required>{{ branch.address }}</textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="branch_city" class="form-label">City <span class="text-danger">*</span></label>
+                                        <input type="text" id="branch_city" name="city" class="form-control"
+                                               value="{{ branch.city }}" placeholder="Enter city" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="branch_state" class="form-label">State <span class="text-danger">*</span></label>
+                                        <input type="text" id="branch_state" name="state" class="form-control"
+                                               value="{{ branch.state }}" placeholder="Enter state" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="branch_pincode" class="form-label">Pincode <span class="text-danger">*</span></label>
+                                        <input type="text" id="branch_pincode" name="pincode" class="form-control"
+                                               value="{{ branch.pincode }}" placeholder="Enter pincode" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="branch_is_active" class="form-label">Status</label>
+                                        <select class="form-select" id="branch_is_active" name="is_active">
+                                            <option value="1" {% if branch.is_active == 1 %}selected{% endif %}>Active</option>
+                                            <option value="0" {% if branch.is_active == 0 %}selected{% endif %}>Inactive</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <button class="btn btn-light" onclick="window.history()">Cancel</button>
+                                        <button type="submit" class="btn btn-primary">Update Branch</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div> <!-- end card-body -->
+                </div> <!-- end card -->
+            </div><!-- end col -->
+        </div><!-- end row -->
+
+    </div> <!-- container -->
+</div>
+
+{% endblock %}

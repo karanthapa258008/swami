@@ -1,0 +1,89 @@
+{% extends "../layout.html" %}
+{% block content %}
+
+<div class="page-content">
+    <div class="page-container">
+
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">Branches</h4>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card">
+
+                    <div class="card-header border-bottom border-dashed d-flex align-items-center justify-content-between">
+                        <h4 class="header-title">Branch List</h4>
+                        <a href="#" class="btn btn-primary">
+                            <i class="ti ti-plus me-1"></i> Add Branch
+                        </a>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="table-responsive-sm">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Dealership</th>
+                                        <th>Branch Name</th>
+                                        <th>Branch Code</th>
+                                        <th>Phone</th>
+                                        <th>Email</th>
+                                        <th>City</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for branch in branches %}
+                                    <tr>
+                                        <td>{{ branch.dealership_id.name }}</td>
+                                        <td>{{ branch.name }}</td>
+                                        <td>{{ branch.branch_code }}</td>
+                                        <td>{{ branch.phone }}</td>
+                                        <td>{{ branch.email }}</td>
+                                        <td>{{ branch.city }}</td>
+
+                                        <td>
+                                            {% if branch.is_active %}
+                                                <span class="badge bg-success-subtle text-success">Active</span>
+                                            {% else %}
+                                                <span class="badge bg-danger-subtle text-danger">Inactive</span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            <a href="{% url 'dealership:edit_branch' branch.id %}" class="btn btn-sm btn-soft-primary">
+                                                <i class="ti ti-edit"></i>
+                                            </a>
+
+                                            <a href="#" class="btn btn-sm btn-soft-danger">
+                                                <i class="ti ti-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="8" class="text-center">
+                                            No branches found.
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
