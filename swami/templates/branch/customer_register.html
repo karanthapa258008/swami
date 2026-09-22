@@ -1,0 +1,800 @@
+{% extends "branch/layout.html" %}
+{% block content %}
+
+<div class="page-content">
+    <div class="page-container">
+
+        <!-- Page Title -->
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">Create Customer</h4>
+            </div>
+            <div class="text-end">
+                <ol class="breadcrumb m-0 py-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Boron</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'branch:customer' %}">Customers</a></li>
+                    <li class="breadcrumb-item active">Create Customer</li>
+                </ol>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex align-items-center">
+                        <h4 class="header-title mb-0">Customer Registration Wizard</h4>
+                    </div>
+
+                    <div class="card-body">
+                        <p class="text-muted">
+                            Fill in the customer details step by step. Fields marked with
+                            <span class="text-danger">*</span> are required.
+                        </p>
+
+                        <form method="post" action="{% url 'branch:customer_register' %}" enctype="multipart/form-data" id="customerWizardForm">
+                            {% csrf_token %}
+
+                            <div id="progressbarwizard">
+                                <!-- Wizard Steps -->
+                                <ul class="nav nav-pills nav-justified form-wizard-header mb-3">
+                                    <li class="nav-item">
+                                        <a href="#step-basic" data-bs-toggle="tab" data-toggle="tab"
+                                           class="nav-link rounded-0 py-2 active">
+                                            <i class="ti ti-user-circle fs-18 align-middle me-1"></i>
+                                            <span class="d-none d-sm-inline">Basic Info</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#step-contact" data-bs-toggle="tab" data-toggle="tab" class="nav-link rounded-0 py-2">
+                                            <i class="ti ti-address-book fs-18 align-middle me-1"></i>
+                                            <span class="d-none d-sm-inline">Contact & Address</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#step-documents" data-bs-toggle="tab" data-toggle="tab" class="nav-link rounded-0 py-2">
+                                            <i class="ti ti-file-certificate fs-18 align-middle me-1"></i>
+                                            <span class="d-none d-sm-inline">Documents & Contacts</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#step-review" data-bs-toggle="tab" data-toggle="tab" class="nav-link rounded-0 py-2">
+                                            <i class="ti ti-check fs-18 align-middle me-1"></i>
+                                            <span class="d-none d-sm-inline">Review</span>
+                                        </a>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content b-0 mb-0">
+
+                                    <!-- Progress Bar -->
+                                    <div id="bar" class="progress mb-3" style="height: 7px;">
+                                        <div class="bar progress-bar progress-bar-striped progress-bar-animated bg-success"
+                                             style="width: 25%;"></div>
+                                    </div>
+
+                                    <!-- ============================================================ -->
+                                    <!-- STEP 1: BASIC INFO (DEFAULT ACTIVE) -->
+                                    <!-- ============================================================ -->
+                                    <div class="tab-pane active show" id="step-basic">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="mb-3">
+                                                    <label for="branch_id" class="form-label">Branch <span class="text-danger">*</span></label>
+                                                    <select class="form-select" id="branch_id" name="branch_id" required>
+                                                        <option value="" selected disabled>Select Branch</option>
+                                                        {% for branch in branches %}
+                                                            <option value="{{ branch.id }}">{{ branch.name }}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="name" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                                    <input type="text" id="name" name="name" class="form-control"
+                                                           placeholder="Enter customer's full name" required>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="gender" class="form-label">Gender <span class="text-danger">*</span></label>
+                                                    <select class="form-select" id="gender" name="gender" required>
+                                                        <option value="" selected disabled>Select Gender</option>
+                                                        <option value="Male">Male</option>
+                                                        <option value="Female">Female</option>
+                                                        <option value="Other">Other</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="date_of_birth" class="form-label">Date of Birth <span class="text-danger">*</span></label>
+                                                    <input type="date" id="date_of_birth" name="date_of_birth"
+                                                           class="form-control" required>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="customer_type" class="form-label">Customer Type <span class="text-danger">*</span></label>
+                                                    <select class="form-select" id="customer_type" name="customer_type" required>
+                                                        <option value="" selected disabled>Select Customer Type</option>
+                                                        {% for ct in customer_types %}
+                                                            <option value="{{ ct.name }}">{{ ct.name }}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-6">
+                                                <div class="mb-3">
+                                                    <label for="occupation" class="form-label">Occupation <span class="text-danger">*</span></label>
+                                                    <input type="text" id="occupation" name="occupation"
+                                                           class="form-control" placeholder="Enter occupation" required>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="company_name" class="form-label">Company Name <span class="text-danger">*</span></label>
+                                                    <input type="text" id="company_name" name="company_name"
+                                                           class="form-control" placeholder="Enter company name" required>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="source" class="form-label">Source <span class="text-danger">*</span></label>
+                                                    <select class="form-select" id="source" name="source" required>
+                                                        <option value="" selected disabled>Select Source</option>
+                                                        <option value="Walk-in">Walk-in</option>
+                                                        <option value="Referral">Referral</option>
+                                                        <option value="Online">Online</option>
+                                                        <option value="Phone">Phone</option>
+                                                        <option value="Social Media">Social Media</option>
+                                                        <option value="Event">Event</option>
+                                                        <option value="Other">Other</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="assigned_salesperson" class="form-label">Assigned Salesperson <span class="text-danger">*</span></label>
+                                                    <input type="text" id="assigned_salesperson" name="assigned_salesperson"
+                                                           class="form-control" placeholder="Enter salesperson name" required>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="is_active" class="form-label">Status</label>
+                                                    <select class="form-select" id="is_active" name="is_active">
+                                                        <option value="1" selected>Active</option>
+                                                        <option value="0">Inactive</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- ============================================================ -->
+                                    <!-- STEP 2: CONTACT & ADDRESS -->
+                                    <!-- ============================================================ -->
+                                    <div class="tab-pane" id="step-contact">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Contact Details</h5>
+
+                                                <div class="mb-3">
+                                                    <label for="phone_primary" class="form-label">Primary Phone <span class="text-danger">*</span></label>
+                                                    <input type="tel" id="phone_primary" name="phone_primary"
+                                                           class="form-control" placeholder="Enter primary phone" required>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="phone_secondary" class="form-label">Secondary Phone</label>
+                                                    <input type="tel" id="phone_secondary" name="phone_secondary"
+                                                           class="form-control" placeholder="Enter secondary phone (optional)">
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                                    <input type="email" id="email" name="email"
+                                                           class="form-control" placeholder="Enter email address" required>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="preferred_contact_method" class="form-label">Preferred Contact Method <span class="text-danger">*</span></label>
+                                                    <select class="form-select" id="preferred_contact_method"
+                                                            name="preferred_contact_method" required>
+                                                        <option value="" selected disabled>Select Method</option>
+                                                        <option value="Phone">Phone</option>
+                                                        <option value="Email">Email</option>
+                                                        <option value="SMS">SMS</option>
+                                                        <option value="WhatsApp">WhatsApp</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="preferred_language" class="form-label">Preferred Language <span class="text-danger">*</span></label>
+                                                    <select class="form-select" id="preferred_language"
+                                                            name="preferred_language" required>
+                                                        <option value="" selected disabled>Select Language</option>
+                                                        <option value="English">English</option>
+                                                        <option value="Hindi">Hindi</option>
+                                                        <option value="Tamil">Tamil</option>
+                                                        <option value="Telugu">Telugu</option>
+                                                        <option value="Kannada">Kannada</option>
+                                                        <option value="Malayalam">Malayalam</option>
+                                                        <option value="Marathi">Marathi</option>
+                                                        <option value="Other">Other</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-6">
+                                                <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Address Details</h5>
+
+                                                <div class="mb-3">
+                                                    <label for="address_type" class="form-label">Address Type <span class="text-danger">*</span></label>
+                                                    <select class="form-select" id="address_type" name="address_type" required>
+                                                        <option value="" selected disabled>Select Address Type</option>
+                                                        <option value="Home">Home</option>
+                                                        <option value="Office">Office</option>
+                                                        <option value="Billing">Billing</option>
+                                                        <option value="Shipping">Shipping</option>
+                                                        <option value="Other">Other</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="address_line1" class="form-label">Address Line 1 <span class="text-danger">*</span></label>
+                                                    <input type="text" id="address_line1" name="address_line1"
+                                                           class="form-control" placeholder="Enter address line 1" required>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="address_line2" class="form-label">Address Line 2</label>
+                                                    <input type="text" id="address_line2" name="address_line2"
+                                                           class="form-control" placeholder="Enter address line 2 (optional)">
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="landmark" class="form-label">Landmark</label>
+                                                    <input type="text" id="landmark" name="landmark"
+                                                           class="form-control" placeholder="Enter landmark (optional)">
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3">
+                                                            <label for="city" class="form-label">City <span class="text-danger">*</span></label>
+                                                            <input type="text" id="city" name="city"
+                                                                   class="form-control" placeholder="City" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3">
+                                                            <label for="district" class="form-label">District <span class="text-danger">*</span></label>
+                                                            <input type="text" id="district" name="district"
+                                                                   class="form-control" placeholder="District" required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3">
+                                                            <label for="state" class="form-label">State <span class="text-danger">*</span></label>
+                                                            <input type="text" id="state" name="state"
+                                                                   class="form-control" placeholder="State" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3">
+                                                            <label for="pincode" class="form-label">Pincode <span class="text-danger">*</span></label>
+                                                            <input type="text" id="pincode" name="pincode"
+                                                                   class="form-control" placeholder="Pincode" required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- ============================================================ -->
+                                    <!-- STEP 3: DOCUMENTS & CONTACTS -->
+                                    <!-- ============================================================ -->
+                                    <div class="tab-pane" id="step-documents">
+                                        <!-- Customer Documents -->
+                                        <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Customer Documents</h5>
+                                        <div id="documents-wrapper">
+                                            <div class="document-row border rounded p-3 mb-3 bg-light bg-opacity-50">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Document Type <span class="text-danger">*</span></label>
+                                                            <select class="form-select" name="doc_document_type[]">
+                                                                <option value="" selected disabled>Select Type</option>
+                                                                <option value="Aadhaar">Aadhaar</option>
+                                                                <option value="PAN">PAN</option>
+                                                                <option value="Passport">Passport</option>
+                                                                <option value="Driving License">Driving License</option>
+                                                                <option value="Voter ID">Voter ID</option>
+                                                                <option value="Other">Other</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Document Number <span class="text-danger">*</span></label>
+                                                            <input type="text" name="doc_document_number[]"
+                                                                   class="form-control" placeholder="Document number">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Upload File</label>
+                                                            <input type="file" name="doc_document_file[]"
+                                                                   class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Issued Date <span class="text-danger">*</span></label>
+                                                            <input type="date" name="doc_issued_date[]" class="form-control">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Expiry Date <span class="text-danger">*</span></label>
+                                                            <input type="date" name="doc_expiry_date[]" class="form-control">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Remarks</label>
+                                                            <input type="text" name="doc_remarks[]"
+                                                                   class="form-control" placeholder="Optional remarks">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-end mt-2">
+                                                    <button type="button" class="btn btn-sm btn-soft-danger remove-document">
+                                                        <i class="ti ti-trash me-1"></i>Remove
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-sm btn-soft-primary mb-4" id="add-document">
+                                            <i class="ti ti-plus me-1"></i>Add Another Document
+                                        </button>
+
+                                        <!-- Customer Contacts -->
+                                        <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Emergency / Alternate Contacts</h5>
+                                        <div id="contacts-wrapper">
+                                            <div class="contact-row border rounded p-3 mb-3 bg-light bg-opacity-50">
+                                                <div class="row">
+                                                    <div class="col-md-3">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Name <span class="text-danger">*</span></label>
+                                                            <input type="text" name="contact_name[]"
+                                                                   class="form-control" placeholder="Contact name">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Relationship <span class="text-danger">*</span></label>
+                                                            <input type="text" name="contact_relationship[]"
+                                                                   class="form-control" placeholder="e.g. Spouse, Friend">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                                                            <input type="tel" name="contact_mobile_number[]"
+                                                                   class="form-control" placeholder="Mobile number">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Email <span class="text-danger">*</span></label>
+                                                            <input type="email" name="contact_email[]"
+                                                                   class="form-control" placeholder="Email">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-end mt-2">
+                                                    <button type="button" class="btn btn-sm btn-soft-danger remove-contact">
+                                                        <i class="ti ti-trash me-1"></i>Remove
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-sm btn-soft-primary" id="add-contact">
+                                            <i class="ti ti-plus me-1"></i>Add Another Contact
+                                        </button>
+                                    </div>
+
+                                    <!-- ============================================================ -->
+                                    <!-- STEP 4: REVIEW -->
+                                    <!-- ============================================================ -->
+                                    <div class="tab-pane" id="step-review">
+                                        <div class="text-center mb-4">
+                                            <h2 class="mt-0 text-success"><i class="ti ti-circle-check"></i></h2>
+                                            <h3 class="mt-0">Review & Submit</h3>
+                                            <p class="w-75 mb-2 mx-auto text-muted">
+                                                Please review the information you've entered. Click <strong>Finish</strong>
+                                                to create the customer.
+                                            </p>
+                                        </div>
+
+                                        <div class="alert alert-info mb-3">
+                                            <i class="ti ti-info-circle me-1"></i>
+                                            You can navigate back to any step using the tabs above to make changes.
+                                        </div>
+
+                                        <div class="form-check d-inline-block mb-3">
+                                            <input type="checkbox" class="form-check-input fs-15"
+                                                   id="termsCheck" required>
+                                            <label class="form-check-label" for="termsCheck">
+                                                I confirm that all information provided is accurate and
+                                                I agree to the <a href="javascript:void(0);">Terms and Conditions</a>.
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Wizard Navigation Buttons -->
+                                    <div class="d-flex wizard justify-content-between flex-wrap gap-2 mt-3">
+                                        <div class="first">
+                                            <button type="button" id="wizFirst" class="btn btn-primary">
+                                                <i class="ti ti-chevrons-left me-1"></i>First
+                                            </button>
+                                        </div>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <div class="previous">
+                                                <button type="button" id="wizPrev" class="btn btn-primary">
+                                                    <i class="ti ti-arrow-left me-1"></i>Back
+                                                </button>
+                                            </div>
+                                            <div class="next">
+                                                <button type="button" id="wizNext" class="btn btn-primary">
+                                                    Next<i class="ti ti-arrow-right ms-1"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="last">
+                                            <button type="submit" id="wizFinish" class="btn btn-success">
+                                                <i class="ti ti-check me-1"></i>Finish & Create Customer
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div> <!-- tab-content -->
+                            </div> <!-- end #progressbarwizard -->
+
+                        </form>
+                    </div> <!-- end card-body -->
+                </div> <!-- end card -->
+            </div> <!-- end col -->
+        </div> <!-- end row -->
+
+    </div> <!-- container -->
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="page-container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <script>document.write(new Date().getFullYear())</script> © Boron - By
+                    <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-md-end footer-links d-none d-md-block">
+                        <a href="javascript: void(0);">About</a>
+                        <a href="javascript: void(0);">Support</a>
+                        <a href="javascript: void(0);">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- end Footer -->
+
+</div>
+<!-- ============================================================ -->
+<!-- Customer Wizard JS — put at the very bottom, inside content -->
+<!-- ============================================================ -->
+<script>
+(function () {
+    "use strict";
+
+    function initWizard() {
+        var wizard = document.getElementById("progressbarwizard");
+        if (!wizard) {
+            console.warn("Wizard not found: #progressbarwizard");
+            return;
+        }
+
+        var steps = Array.prototype.slice.call(wizard.querySelectorAll(".tab-pane"));
+        var navLinks = Array.prototype.slice.call(wizard.querySelectorAll(".nav-link"));
+        var progressBar = wizard.querySelector("#bar .progress-bar");
+
+        if (steps.length === 0) {
+            console.warn("No .tab-pane steps found");
+            return;
+        }
+
+        // Determine starting index from active pane (or default to 0)
+        var currentStep = 0;
+        steps.forEach(function (pane, i) {
+            if (pane.classList.contains("active")) currentStep = i;
+        });
+
+        function showStep(index) {
+            if (index < 0) index = 0;
+            if (index >= steps.length) index = steps.length - 1;
+            currentStep = index;
+
+            steps.forEach(function (pane, i) {
+                pane.classList.toggle("active", i === index);
+                pane.classList.toggle("show", i === index);
+                // Force inline style for extra safety
+                pane.style.display = (i === index) ? "block" : "none";
+            });
+
+            navLinks.forEach(function (link, i) {
+                link.classList.toggle("active", i === index);
+            });
+
+            if (progressBar) {
+                var percent = ((index + 1) / steps.length) * 100;
+                progressBar.style.width = percent + "%";
+            }
+
+            // Update button disabled states
+            var firstBtn = document.getElementById("wizFirst");
+            var prevBtn = document.getElementById("wizPrev");
+            var nextBtn = document.getElementById("wizNext");
+
+            if (firstBtn) firstBtn.disabled = (index === 0);
+            if (prevBtn)  prevBtn.disabled  = (index === 0);
+            if (nextBtn)  nextBtn.disabled  = (index === steps.length - 1);
+
+            try {
+                wizard.scrollIntoView({ behavior: "smooth", block: "start" });
+            } catch (e) { /* older browsers */ }
+        }
+
+        // Initial render
+        showStep(currentStep);
+
+        // ---- Tab clicks ----
+        navLinks.forEach(function (link, i) {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+                showStep(i);
+            });
+        });
+
+        // ---- Button handlers (with null-checks) ----
+        var firstBtn = document.getElementById("wizFirst");
+        var prevBtn  = document.getElementById("wizPrev");
+        var nextBtn  = document.getElementById("wizNext");
+
+        if (firstBtn) {
+            firstBtn.addEventListener("click", function () {
+                showStep(0);
+            });
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener("click", function () {
+                showStep(currentStep - 1);
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener("click", function () {
+                // Validate required fields in current step
+                var currentPane = steps[currentStep];
+                var requiredFields = currentPane.querySelectorAll("[required]");
+                var valid = true;
+
+                for (var i = 0; i < requiredFields.length; i++) {
+                    var f = requiredFields[i];
+                    if (!f.checkValidity()) {
+                        f.reportValidity();
+                        valid = false;
+                        break;
+                    }
+                }
+                if (!valid) return;
+                showStep(currentStep + 1);
+            });
+        }
+
+        // ============================================================
+        // Add / Remove Document Rows
+        // ============================================================
+        var docWrapper = document.getElementById("documents-wrapper");
+        var addDocBtn = document.getElementById("add-document");
+
+        if (addDocBtn && docWrapper) {
+            addDocBtn.addEventListener("click", function () {
+                var firstRow = docWrapper.querySelector(".document-row");
+                if (!firstRow) return;
+                var newRow = firstRow.cloneNode(true);
+                newRow.querySelectorAll("input, select").forEach(function (el) {
+                    if (el.type !== "button" && el.type !== "submit") el.value = "";
+                });
+                docWrapper.appendChild(newRow);
+                bindRemove(newRow.querySelector(".remove-document"));
+            });
+        }
+
+        // ============================================================
+        // Add / Remove Contact Rows
+        // ============================================================
+        var contactWrapper = document.getElementById("contacts-wrapper");
+        var addContactBtn = document.getElementById("add-contact");
+
+        if (addContactBtn && contactWrapper) {
+            addContactBtn.addEventListener("click", function () {
+                var firstRow = contactWrapper.querySelector(".contact-row");
+                if (!firstRow) return;
+                var newRow = firstRow.cloneNode(true);
+                newRow.querySelectorAll("input, select").forEach(function (el) {
+                    if (el.type !== "button" && el.type !== "submit") el.value = "";
+                });
+                contactWrapper.appendChild(newRow);
+                bindRemove(newRow.querySelector(".remove-contact"));
+            });
+        }
+
+        function bindRemove(btn) {
+            if (!btn) return;
+            btn.addEventListener("click", function () {
+                var row = btn.closest(".document-row, .contact-row");
+                if (!row) return;
+                var wrapper = row.parentElement;
+                if (wrapper.children.length > 1) {
+                    row.remove();
+                } else {
+                    alert("At least one row is required.");
+                }
+            });
+        }
+
+        document.querySelectorAll(".remove-document, .remove-contact")
+            .forEach(bindRemove);
+    }
+
+    // Run after DOM is ready
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initWizard);
+    } else {
+        initWizard();
+    }
+})();
+</script>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // ============================================================
+    // WIZARD LOGIC (vanilla JS — no jQuery / no external wizard lib)
+    // ============================================================
+    const wizard = document.getElementById("progressbarwizard");
+    const steps = wizard.querySelectorAll(".tab-pane");
+    const navLinks = wizard.querySelectorAll(".nav-link");
+    const progressBar = wizard.querySelector("#bar .progress-bar");
+
+    let currentStep = 0;
+
+    function showStep(index) {
+        // Clamp
+        if (index < 0) index = 0;
+        if (index >= steps.length) index = steps.length - 1;
+        currentStep = index;
+
+        // Toggle tab panes
+        steps.forEach((pane, i) => {
+            pane.classList.toggle("active", i === index);
+            pane.classList.toggle("show", i === index);
+        });
+
+        // Toggle nav pills
+        navLinks.forEach((link, i) => {
+            link.classList.toggle("active", i === index);
+        });
+
+        // Update progress bar
+        const percent = ((index + 1) / steps.length) * 100;
+        if (progressBar) progressBar.style.width = percent + "%";
+
+        // Scroll to top of wizard
+        wizard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Initial state
+    showStep(0);
+
+    // -------- Nav tabs click --------
+    navLinks.forEach((link, i) => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            showStep(i);
+        });
+    });
+
+    // -------- First / Back / Next / Finish buttons --------
+    wizard.querySelector(".first a").addEventListener("click", function (e) {
+        e.preventDefault();
+        showStep(0);
+    });
+
+    wizard.querySelector(".previous a").addEventListener("click", function (e) {
+        e.preventDefault();
+        showStep(currentStep - 1);
+    });
+
+    wizard.querySelector(".next a").addEventListener("click", function (e) {
+        e.preventDefault();
+
+        // Optional: validate current step's required fields before moving next
+        const currentPane = steps[currentStep];
+        const requiredFields = currentPane.querySelectorAll("[required]");
+        let valid = true;
+        requiredFields.forEach(f => {
+            if (!f.checkValidity()) {
+                f.reportValidity();
+                valid = false;
+            }
+        });
+        if (!valid) return;
+
+        showStep(currentStep + 1);
+    });
+
+    // -------- Add / Remove Document Rows --------
+    const docWrapper = document.getElementById("documents-wrapper");
+    const addDocBtn = document.getElementById("add-document");
+
+    addDocBtn.addEventListener("click", function () {
+        const firstRow = docWrapper.querySelector(".document-row");
+        const newRow = firstRow.cloneNode(true);
+        newRow.querySelectorAll("input, select").forEach(el => {
+            if (el.type !== "button" && el.type !== "submit") el.value = "";
+        });
+        docWrapper.appendChild(newRow);
+        bindRemove(newRow.querySelector(".remove-document"));
+    });
+
+    // -------- Add / Remove Contact Rows --------
+    const contactWrapper = document.getElementById("contacts-wrapper");
+    const addContactBtn = document.getElementById("add-contact");
+
+    addContactBtn.addEventListener("click", function () {
+        const firstRow = contactWrapper.querySelector(".contact-row");
+        const newRow = firstRow.cloneNode(true);
+        newRow.querySelectorAll("input, select").forEach(el => {
+            if (el.type !== "button" && el.type !== "submit") el.value = "";
+        });
+        contactWrapper.appendChild(newRow);
+        bindRemove(newRow.querySelector(".remove-contact"));
+    });
+
+    // -------- Remove Handler --------
+    function bindRemove(btn) {
+        btn.addEventListener("click", function () {
+            const wrapper = btn.closest(".document-row, .contact-row").parentElement;
+            if (wrapper.children.length > 1) {
+                btn.closest(".document-row, .contact-row").remove();
+            } else {
+                alert("At least one row is required.");
+            }
+        });
+    }
+    document.querySelectorAll(".remove-document, .remove-contact").forEach(bindRemove);
+});
+</script>
+{% endblock %}

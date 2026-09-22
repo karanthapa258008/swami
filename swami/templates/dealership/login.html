@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<!-- Mirrored from themes.coderthemes.com/boron/layouts/auth-login.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 17 Sep 2026 04:49:11 GMT -->
+<head>
+    <meta charset="utf-8" />
+    <title>Log In | Boron - Responsive Neubrutalism Bootstrap 5 Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="A fully featured admin theme which can be used to build CRM, CMS, etc." name="description" />
+    <meta content="Coderthemes" name="author" />
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="{% static 'assets/images/favicon.ico' %}">
+
+    <!-- Theme Config Js -->
+    <script src="{% static 'assets/js/config.js' %}"></script>
+
+    <!-- Vendor css -->
+    <link href="{% static 'assets/css/vendor.min.css' %}" rel="stylesheet" type="text/css" />
+
+    <!-- App css -->
+    <link href="{% static 'assets/css/app.min.css' %}" rel="stylesheet" type="text/css" id="app-style" />
+
+    <!-- Icons css -->
+    <link href="{% static 'assets/css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+</head>
+<style>
+        .django-toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1090;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 12px;
+            max-width: 380px;
+            width: calc(100% - 48px);
+            pointer-events: none;
+        }
+
+        @media (max-width: 575.98px) {
+            .django-toast-container {
+                left: 12px;
+                right: 12px;
+                bottom: 12px;
+                max-width: none;
+                width: auto;
+            }
+        }
+
+        .django-toast {
+            pointer-events: auto;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            background: #fff;
+            border-left: 4px solid #6c757d;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.06);
+            opacity: 0;
+            transform: translateX(120%);
+            animation: djangoToastIn 0.35s cubic-bezier(0.21, 1.02, 0.73, 1) forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .django-toast.hide {
+            animation: djangoToastOut 0.3s ease forwards;
+        }
+
+        [data-bs-theme="dark"] .django-toast {
+            background: #1e2229;
+            color: #e9ecef;
+        }
+
+        .django-toast .toast-icon {
+            font-size: 22px;
+            line-height: 1;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .django-toast .toast-body {
+            flex-grow: 1;
+            font-size: 14px;
+            line-height: 1.45;
+            padding-right: 4px;
+        }
+
+        .django-toast .toast-title {
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .django-toast .toast-close {
+            background: transparent;
+            border: none;
+            padding: 0;
+            line-height: 1;
+            color: inherit;
+            opacity: 0.5;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 18px;
+            transition: opacity 0.2s;
+        }
+
+        .django-toast .toast-close:hover {
+            opacity: 1;
+        }
+
+        .django-toast .toast-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.08);
+            transform-origin: left;
+            animation: djangoToastProgress 5s linear forwards;
+        }
+
+        [data-bs-theme="dark"] .django-toast .toast-progress {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Success */
+        .django-toast.toast-success { border-left-color: #22c55e; }
+        .django-toast.toast-success .toast-icon { color: #22c55e; }
+        .django-toast.toast-success .toast-title { color: #16a34a; }
+        .django-toast.toast-success .toast-progress { background: rgba(34, 197, 94, 0.35); }
+
+        /* Error */
+        .django-toast.toast-error { border-left-color: #ef4444; }
+        .django-toast.toast-error .toast-icon { color: #ef4444; }
+        .django-toast.toast-error .toast-title { color: #dc2626; }
+        .django-toast.toast-error .toast-progress { background: rgba(239, 68, 68, 0.35); }
+
+        /* Warning */
+        .django-toast.toast-warning { border-left-color: #f59e0b; }
+        .django-toast.toast-warning .toast-icon { color: #f59e0b; }
+        .django-toast.toast-warning .toast-title { color: #d97706; }
+        .django-toast.toast-warning .toast-progress { background: rgba(245, 158, 11, 0.35); }
+
+        /* Info */
+        .django-toast.toast-info { border-left-color: #3b82f6; }
+        .django-toast.toast-info .toast-icon { color: #3b82f6; }
+        .django-toast.toast-info .toast-title { color: #2563eb; }
+        .django-toast.toast-info .toast-progress { background: rgba(59, 130, 246, 0.35); }
+
+        /* Debug / default */
+        .django-toast.toast-debug { border-left-color: #8b5cf6; }
+        .django-toast.toast-debug .toast-icon { color: #8b5cf6; }
+        .django-toast.toast-debug .toast-title { color: #7c3aed; }
+        .django-toast.toast-debug .toast-progress { background: rgba(139, 92, 246, 0.35); }
+
+        @keyframes djangoToastIn {
+            from { opacity: 0; transform: translateX(120%); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes djangoToastOut {
+            from { opacity: 1; transform: translateX(0); max-height: 200px; }
+            to   { opacity: 0; transform: translateX(120%); max-height: 0; margin-bottom: -12px; padding-top: 0; padding-bottom: 0; }
+        }
+
+        @keyframes djangoToastProgress {
+            from { transform: scaleX(1); }
+            to   { transform: scaleX(0); }
+        }
+    </style>
+<body>
+
+    <div class="auth-bg d-flex min-vh-100 justify-content-center align-items-center">
+        <div class="row g-0 justify-content-center w-100 m-xxl-5 px-xxl-4 m-3">
+            <div class="col-xl-4 col-lg-5 col-md-6">
+                <div class="card overflow-hidden text-center h-100 p-xxl-4 p-3 mb-0">
+                    <a href="index.html" class="auth-brand mb-3">
+                        <img src="{% static 'assets/images/logo-dark.png' %}" alt="dark logo" height="30" class="logo-dark">
+                        <img src="{% static 'assets/images/logo.png' %}" alt="logo light" height="30" class="logo-light">
+                    </a>
+
+                    <h4 class="fw-semibold mb-2">Login your account</h4>
+
+                    <p class="text-muted mb-4">Enter your email address and password to access admin panel.</p>
+
+                    <form action="{% url 'dealership:dealerauth' %}" method="post" class="text-start mb-3">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label" for="example-email">Email</label>
+                            <input type="email" id="example-email" name="email" class="form-control" placeholder="Enter your email">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="example-password">Password</label>
+                            <input type="password" id="example-password" name="password" class="form-control" placeholder="Enter your password">
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="checkbox-signin">
+                                <label class="form-check-label" for="checkbox-signin">Remember me</label>
+                            </div>
+
+                            <a href="auth-recoverpw.html" class="text-muted border-bottom border-dashed">Forget Password</a>
+                        </div>
+
+                        <div class="d-grid">
+                            <button class="btn btn-primary" type="submit">Login</button>
+                        </div>
+                    </form>
+
+                    <p class="text-danger fs-14 mb-4">Don't have an account? <a href="auth-register.html" class="fw-semibold text-dark ms-1">Sign Up !</a></p>
+
+                    <p class="mt-auto mb-0">
+                        <script>document.write(new Date().getFullYear())</script> © Boron - By <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="django-toast-container" id="djangoToastContainer">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="django-toast toast-{{ message.tags|default:'info' }}" role="alert" data-auto-dismiss="true">
+                        <span class="toast-icon">
+                            {% if message.tags == 'success' %}
+                                <i class="ti ti-circle-check-filled"></i>
+                            {% elif message.tags == 'error' %}
+                                <i class="ti ti-alert-circle-filled"></i>
+                            {% elif message.tags == 'warning' %}
+                                <i class="ti ti-alert-triangle-filled"></i>
+                            {% elif message.tags == 'info' %}
+                                <i class="ti ti-info-circle-filled"></i>
+                            {% else %}
+                                <i class="ti ti-bell-filled"></i>
+                            {% endif %}
+                        </span>
+                        <div class="toast-body">
+                            <span class="toast-title">
+                                {% if message.tags == 'success' %}Success
+                                {% elif message.tags == 'error' %}Error
+                                {% elif message.tags == 'warning' %}Warning
+                                {% elif message.tags == 'info' %}Info
+                                {% else %}Notice{% endif %}
+                            </span>
+                            {{ message }}
+                        </div>
+                        <button type="button" class="toast-close" aria-label="Close">
+                            <i class="ti ti-x"></i>
+                        </button>
+                        <div class="toast-progress"></div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Vendor js -->
+    <script src="{% static 'assets/js/vendor.min.js' %}"></script>
+
+    <!-- App js -->
+    <script src="{% static 'assets/js/app.js' %}"></script>
+
+</body>
+    <script>
+        (function () {
+            const container = document.getElementById('djangoToastContainer');
+            if (!container) return;
+
+            const AUTO_DISMISS_MS = 5000;
+
+            function closeToast(toast) {
+                if (toast.classList.contains('hide')) return;
+                toast.classList.add('hide');
+                toast.addEventListener('animationend', function () {
+                    toast.remove();
+                    if (container.children.length === 0) {
+                        container.style.display = 'none';
+                    }
+                }, { once: true });
+            }
+
+            container.querySelectorAll('.django-toast').forEach(function (toast) {
+                // Wire up close button
+                const closeBtn = toast.querySelector('.toast-close');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function () {
+                        closeToast(toast);
+                    });
+                }
+
+                // Auto dismiss
+                if (toast.dataset.autoDismiss === 'true') {
+                    const timer = setTimeout(function () {
+                        closeToast(toast);
+                    }, AUTO_DISMISS_MS);
+
+                    // Pause on hover
+                    toast.addEventListener('mouseenter', function () {
+                        clearTimeout(timer);
+                        const progress = toast.querySelector('.toast-progress');
+                        if (progress) progress.style.animationPlayState = 'paused';
+                    });
+
+                    toast.addEventListener('mouseleave', function () {
+                        const progress = toast.querySelector('.toast-progress');
+                        if (progress) progress.style.animationPlayState = 'running';
+                        setTimeout(function () {
+                            closeToast(toast);
+                        }, 1500);
+                    });
+                }
+            });
+        })();
+    </script>
+</html>

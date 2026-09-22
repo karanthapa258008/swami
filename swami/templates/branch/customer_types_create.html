@@ -1,0 +1,95 @@
+{% extends "branch/layout.html" %}
+{% block content %}
+
+<div class="page-content">
+
+    <div class="page-container">
+
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">Create Customer Type</h4>
+            </div>
+
+            <div class="text-end">
+                <ol class="breadcrumb m-0 py-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Boron</a></li>
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Customer Types</a></li>
+                    <li class="breadcrumb-item active">Create Customer Type</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex align-items-center">
+                        <h4 class="header-title">Customer Type Information</h4>
+                    </div>
+
+                    <div class="card-body">
+                        <p class="text-muted">
+                            Fill in the details below to create a new customer type. Fields marked with <span class="text-danger">*</span> are required.
+                        </p>
+                        <form method="post" action="{% url 'branch:customer_types_create' %}" method="post">
+                            {% csrf_token %}
+                            <div class="row">
+                                <!-- Left Column -->
+                                <div class="col-lg-6">
+                                    <div class="mb-3">
+                                        <label for="customer_type_name" class="form-label">Customer Type Name <span class="text-danger">*</span></label>
+                                        <input type="text" id="customer_type_name" name="name" class="form-control" placeholder="Enter customer type name" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="customer_type_is_active" class="form-label">Status</label>
+                                        <select class="form-select" id="customer_type_is_active" name="is_active">
+                                            <option value="1" selected>Active</option>
+                                            <option value="0">Inactive</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column (empty for now, but kept for layout consistency) -->
+                                <div class="col-lg-6">
+                                    <!-- No fields yet; add future fields here if needed -->
+                                </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a href="javascript: void(0);" class="btn btn-light">Cancel</a>
+                                        <button type="submit" class="btn btn-primary">Create Customer Type</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div> <!-- end card-body -->
+                </div> <!-- end card -->
+            </div><!-- end col -->
+        </div><!-- end row -->
+
+    </div> <!-- container -->
+
+    <!-- Footer Start -->
+    <footer class="footer">
+        <div class="page-container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <script>document.write(new Date().getFullYear())</script> © Boron - By <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-md-end footer-links d-none d-md-block">
+                        <a href="javascript: void(0);">About</a>
+                        <a href="javascript: void(0);">Support</a>
+                        <a href="javascript: void(0);">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- end Footer -->
+
+</div>
+
+{% endblock %}

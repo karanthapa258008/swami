@@ -1,0 +1,140 @@
+{% extends "branch/layout.html" %}
+{% block title %}Customer Types{% endblock %}
+{% block content %}
+
+<div class="page-content">
+    <div class="page-container">
+
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">Customer Types</h4>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card">
+
+                    <div class="card-header border-bottom border-dashed d-flex align-items-center justify-content-between">
+                        <h4 class="header-title">Customer Type List</h4>
+                        <a href="{% url 'branch:customer_types_create' %}" class="btn btn-primary">
+                            <i class="ti ti-plus me-1"></i> Add Customer Type
+                        </a>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="table-responsive-sm">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Customer Type</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for customer_type in customer_types %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ customer_type.name }}</td>
+                                        <td>
+                                            {% if customer_type.is_active %}
+                                                <span class="badge bg-success-subtle text-success">Active</span>
+                                            {% else %}
+                                                <span class="badge bg-danger-subtle text-danger">Inactive</span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            <a href="{% url 'branch:edit_customer_types' customer_type.id %}" class="btn btn-sm btn-soft-primary">
+                                                <i class="ti ti-edit"></i>
+                                            </a>
+
+                                            <button type="button"
+                                                    class="btn btn-sm btn-soft-danger delete-branch-btn"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#deleteBranchModal"
+                                                    data-branch-id="{{ customer_type.id }}"
+                                                    data-branch-name="{{ customer_type.name }}"
+                                                    data-delete-url="{% url 'branch:delete_customer_types' customer_type.id %}">
+                                                <i class="ti ti-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="8" class="text-center">
+                                            No customer types found.
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteBranchModal" tabindex="-1" aria-labelledby="deleteBranchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title" id="deleteBranchModalLabel">
+                    <i class="ti ti-alert-triangle text-warning me-2"></i>Confirm Deletion
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">
+                    Are you sure you want to delete the branch
+                    <strong id="deleteBranchName"></strong>?
+                </p>
+                <p class="text-muted small mt-2 mb-0">
+                    This action cannot be undone. All data associated with this branch will be permanently removed.
+                </p>
+            </div>
+            <div class="modal-footer border-top">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="ti ti-x me-1"></i> Cancel
+                </button>
+                <a href="#" id="confirmDeleteBtn" class="btn btn-danger">
+                    <i class="ti ti-trash me-1"></i> Delete Customer Type
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const deleteModal = document.getElementById('deleteBranchModal');
+        if (deleteModal) {
+            deleteModal.addEventListener('show.bs.modal', function (event) {
+                // Button that triggered the modal
+                const button = event.relatedTarget;
+
+                // Extract info from data-* attributes
+                const branchName = button.getAttribute('data-branch-name');
+                const deleteUrl = button.getAttribute('data-delete-url');
+
+                // Update the modal's content
+                const modalBranchName = deleteModal.querySelector('#deleteBranchName');
+                const confirmBtn = deleteModal.querySelector('#confirmDeleteBtn');
+
+                modalBranchName.textContent = branchName;
+                confirmBtn.setAttribute('href', deleteUrl);
+            });
+        }
+    });
+</script>
+
+{% endblock %}

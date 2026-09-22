@@ -42,3 +42,194 @@ class Branch(models.Model):
     def __str__(self):
             return self.name
 
+
+class department(models.Model):
+    branch_id=models.ForeignKey(Branch, on_delete=models.CASCADE, related_name="departments")
+    name=models.CharField(max_length=255)
+    is_active=models.IntegerField(default=1)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
+class employee(models.Model):
+    branch_id=models.ForeignKey(Branch, on_delete=models.CASCADE, related_name="employees")
+    department_id=models.ForeignKey(department, on_delete=models.CASCADE, related_name="employees")
+    name=models.CharField(max_length=255)
+    gender=models.CharField(max_length=255)
+    date_of_birth=models.DateField()
+    phone_primary=models.CharField(max_length=255)
+    phone_secondary=models.CharField(max_length=255, null=True, blank=True)
+    email=models.CharField(max_length=255)
+    designation=models.CharField(max_length=255)
+    under_supervisor=models.CharField(max_length=255, null=True, blank=True)
+    is_active=models.IntegerField(default=1)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
+class customer_type(models.Model):
+    name=models.CharField(max_length=255)
+    is_active=models.IntegerField(default=1)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
+class Customer(models.Model):
+    branch_id=models.ForeignKey(Branch, on_delete=models.CASCADE, related_name="customers")
+    name=models.CharField(max_length=255)
+    gender=models.CharField(max_length=255)
+    date_of_birth=models.DateField()
+    phone_primary=models.CharField(max_length=255)
+    phone_secondary=models.CharField(max_length=255, null=True, blank=True)
+    email=models.CharField(max_length=255)
+    occupation=models.CharField(max_length=255)
+    company_name=models.CharField(max_length=255)
+    customer_type=models.CharField(max_length=255)
+    source=models.CharField(max_length=255)
+    preferred_contact_method=models.CharField(max_length=255)
+    preferred_language=models.CharField(max_length=255)
+    assigned_salesperson=models.CharField(max_length=255)
+    is_active=models.IntegerField(default=1)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
+class customer_address(models.Model):
+    customer_id=models.ForeignKey(Customer, on_delete=models.CASCADE, related_name="customer_addresses")
+    address_type=models.CharField(max_length=255)
+    address_line1=models.CharField(max_length=255)
+    address_line2=models.CharField(max_length=255, null=True, blank=True)
+    landmark=models.CharField(max_length=255, null=True, blank=True)
+    city=models.CharField(max_length=255)
+    district=models.CharField(max_length=255)
+    state=models.CharField(max_length=255)
+    pincode=models.CharField(max_length=255)
+    is_active=models.IntegerField(default=1)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.address_line1
+
+class customer_contacts(models.Model):
+    customer_id=models.ForeignKey(Customer, on_delete=models.CASCADE, related_name="customer_contacts")
+    name=models.CharField(max_length=255)
+    relationship=models.CharField(max_length=255)
+    mobile_number=models.CharField(max_length=255)
+    email=models.CharField(max_length=255)
+    is_active=models.IntegerField(default=1)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
+class customer_documents(models.Model):
+    customer_id=models.ForeignKey(Customer, on_delete=models.CASCADE, related_name="customer_documents")
+    document_type=models.CharField(max_length=255)
+    document_number=models.CharField(max_length=255)
+    document_file=models.FileField(upload_to="customer/documents", null=True, blank=True)
+    issued_date=models.DateField()
+    expiry_date=models.DateField()
+    verified=models.BooleanField(default=False)
+    verified_by=models.CharField(max_length=255, null=True, blank=True)
+    verified_at=models.DateTimeField(null=True, blank=True)
+    remarks=models.TextField(null=True, blank=True)
+    uploaded_by=models.CharField(max_length=255, null=True, blank=True)
+    is_active=models.IntegerField(default=1)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.document_type
+
+class vehicle(models.Model):
+    customer_id=models.ForeignKey(Customer, on_delete=models.CASCADE, related_name="vehicles")
+    branch_id=models.ForeignKey(Branch, on_delete=models.CASCADE, related_name="vehicles")
+    vin_number=models.CharField(max_length=255, unique=True)
+    registration_number=models.CharField(max_length=255, unique=True)
+    chassis_number=models.CharField(max_length=255, unique=True)
+    engine_number=models.CharField(max_length=255, unique=True)
+    registration_date=models.DateField()
+    make=models.CharField(max_length=255)
+    model=models.CharField(max_length=255)
+    variant=models.CharField(max_length=255)
+    fuel_type=models.CharField(max_length=255)
+    transmission_type=models.CharField(max_length=255)
+    color=models.CharField(max_length=255)
+    manufacturing_year=models.IntegerField()
+    manufacturer_month=models.IntegerField()
+    purchase_date=models.DateField()
+    purchase_price=models.DecimalField(max_digits=10, decimal_places=2)
+    odometer_reading=models.IntegerField()
+    is_active=models.IntegerField(default=1)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.make + " " + self.model
+
+class vehicle_insurance(models.Model):
+    vehicle_id=models.ForeignKey(vehicle, on_delete=models.CASCADE, related_name="vehicle_insurances")
+    provider_name=models.CharField(max_length=255)
+    policy_number=models.CharField(max_length=255)
+    policy_type=models.CharField(max_length=255)
+    policy_start_date=models.DateField()
+    policy_end_date=models.DateField()
+    premium_amount=models.DecimalField(max_digits=10, decimal_places=2)
+    insured_amount=models.DecimalField(max_digits=10, decimal_places=2)
+    agent_name=models.CharField(max_length=255)
+    agent_contact=models.CharField(max_length=255)
+    agent_email=models.CharField(max_length=255)
+    document_file=models.FileField(upload_to="vehicle/insurance/documents", null=True, blank=True)
+    is_active=models.IntegerField(default=1)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.policy_number
+
+class vehicle_warenty(models.Model):
+    vehicle_id=models.ForeignKey(vehicle, on_delete=models.CASCADE, related_name="vehicle_warranties")
+    warranty_provider=models.CharField(max_length=255)
+    warranty_type=models.CharField(max_length=255)
+    warranty_start_date=models.DateField()
+    warranty_end_date=models.DateField()
+    kilometer_limit=models.IntegerField()
+    warranty_terms=models.TextField()
+    document_file=models.FileField(upload_to="vehicle/warranty/documents", null=True, blank=True)
+    is_active=models.IntegerField(default=1)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.warranty_provider
+
+
+class vehicle_documents(models.Model):
+    vehicle_id=models.ForeignKey(vehicle, on_delete=models.CASCADE, related_name="vehicle_documents")
+    document_type=models.CharField(max_length=255)
+    document_number=models.CharField(max_length=255)
+    document_file=models.FileField(upload_to="vehicle/documents", null=True, blank=True)
+    issued_date=models.DateField()
+    expiry_date=models.DateField()
+    verified=models.BooleanField(default=False)
+    verified_by=models.CharField(max_length=255, null=True, blank=True)
+    verified_at=models.DateTimeField(null=True, blank=True)
+    remarks=models.TextField(null=True, blank=True)
+    uploaded_by=models.CharField(max_length=255, null=True, blank=True)
+    is_active=models.IntegerField(default=1)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.document_type
+
