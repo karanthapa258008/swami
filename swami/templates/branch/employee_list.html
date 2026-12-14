@@ -1,0 +1,307 @@
+{% extends "branch/layout.html" %}
+{% block content %}
+
+<div class="page-content">
+    <div class="page-container">
+
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">Employees</h4>
+            </div>
+            <div class="text-end">
+                <ol class="breadcrumb m-0 py-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Boron</a></li>
+                    <li class="breadcrumb-item active">Employees</li>
+                </ol>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <h4 class="header-title mb-0">
+                            Employee List
+                            <span class="badge bg-primary-subtle text-primary ms-1">{{ total_count }}</span>
+                        </h4>
+                        <a href="{% url 'branch:employee_create' %}" class="btn btn-primary btn-sm">
+                            <i class="ti ti-plus me-1"></i>Add Employee
+                        </a>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="card-body border-bottom border-dashed">
+                        <form method="get" class="row g-2 align-items-end">
+                            <div class="col-lg-4 col-md-6">
+                                <label class="form-label mb-1 fs-13">Search</label>
+                                <input type="text" name="q" value="{{ q }}" class="form-control"
+                                       placeholder="Name, email, phone, designation...">
+                            </div>
+
+                            <div class="col-lg-2 col-md-6">
+                                <label class="form-label mb-1 fs-13">Branch</label>
+                                <select name="branch_id" class="form-select">
+                                    <option value="">All Branches</option>
+                                    {% for b in branches %}
+                                        <option value="{{ b.id }}"
+                                            {% if selected_branch == b.id|stringformat:"s" %}selected{% endif %}>
+                                            {{ b.name }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-lg-2 col-md-6">
+                                <label class="form-label mb-1 fs-13">Department</label>
+                                <select name="department_id" class="form-select">
+                                    <option value="">All Departments</option>
+                                    {% for d in departments %}
+                                        <option value="{{ d.id }}"
+                                            {% if selected_department == d.id|stringformat:"s" %}selected{% endif %}>
+                                            {{ d.name }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-lg-2 col-md-6">
+                                <label class="form-label mb-1 fs-13">Status</label>
+                                <select name="is_active" class="form-select">
+                                    <option value="">All Status</option>
+                                    <option value="1" {% if selected_active == "1" %}selected{% endif %}>Active</option>
+                                    <option value="0" {% if selected_active == "0" %}selected{% endif %}>Inactive</option>
+                                </select>
+                            </div>
+
+                            <div class="col-lg-2 col-md-6 d-flex gap-2">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="ti ti-filter me-1"></i>Filter
+                                </button>
+                                <a href="{% url 'branch:employee_list' %}" class="btn btn-light" title="Reset">
+                                    <i class="ti ti-refresh"></i>
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width: 60px;">#</th>
+                                        <th>Employee</th>
+                                        <th>Contact</th>
+                                        <th>Branch</th>
+                                        <th>Department</th>
+                                        <th>Designation</th>
+                                        <th>Status</th>
+                                        <th style="width: 160px;" class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for e in employees %}
+                                        <tr>
+                                            <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <div class="avatar-sm flex-shrink-0">
+                                                        <span class="avatar-title bg-primary-subtle text-primary rounded-circle fs-16 fw-bold">
+                                                            {{ e.name|slice:":1"|upper }}
+                                                        </span>
+                                                    </div>
+                                                    <div>
+                                                        <div class="fw-semibold">{{ e.name }}</div>
+                                                        <div class="text-muted fs-12">{{ e.gender }} · #{{ e.id }}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="fs-13">
+                                                    <i class="ti ti-phone text-muted me-1"></i>{{ e.phone_primary }}
+                                                </div>
+                                                <div class="fs-12 text-muted">
+                                                    <i class="ti ti-mail text-muted me-1"></i>{{ e.email }}
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info-subtle text-info">
+                                                    <i class="ti ti-building me-1"></i>{{ e.branch_id.name|default:"—" }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-secondary-subtle text-secondary">
+                                                    <i class="ti ti-building-community me-1"></i>{{ e.department_id.name|default:"—" }}
+                                                </span>
+                                            </td>
+                                            <td>{{ e.designation|default:"—" }}</td>
+                                            <td>
+                                                {% if e.is_active == 1 %}
+                                                    <span class="badge bg-success-subtle text-success">
+                                                        <i class="ti ti-circle-filled fs-8 me-1"></i>Active
+                                                    </span>
+                                                {% else %}
+                                                    <span class="badge bg-danger-subtle text-danger">
+                                                        <i class="ti ti-circle-filled fs-8 me-1"></i>Inactive
+                                                    </span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="text-end">
+                                                <a href="{% url 'branch:employee_detail' e.id %}"
+                                                   class="btn btn-sm btn-icon btn-soft-info" title="View">
+                                                    <i class="ti ti-eye"></i>
+                                                </a>
+                                                <a href="{% url 'branch:employee_edit' e.id %}"
+                                                   class="btn btn-sm btn-icon btn-soft-primary" title="Edit">
+                                                    <i class="ti ti-pencil"></i>
+                                                </a>
+                                                <button type="button"
+                                                        class="btn btn-sm btn-icon btn-soft-danger delete-btn"
+                                                        data-id="{{ e.id }}"
+                                                        data-name="{{ e.name }}"
+                                                        title="Delete">
+                                                    <i class="ti ti-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="8" class="text-center text-muted py-5">
+                                                <i class="ti ti-users-group fs-40 d-block mb-2 text-muted"></i>
+                                                No employees found.
+                                                <div class="mt-2">
+                                                    <a href="{% url 'branch:employee_create' %}" class="btn btn-sm btn-primary">
+                                                        <i class="ti ti-plus me-1"></i>Add your first employee
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    {% if page_obj.has_other_pages %}
+                        <div class="card-footer border-top border-dashed">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div class="text-muted fs-13">
+                                    Showing <strong>{{ page_obj.start_index }}</strong>–<strong>{{ page_obj.end_index }}</strong>
+                                    of <strong>{{ page_obj.paginator.count }}</strong> employees
+                                </div>
+                                <ul class="pagination pagination-sm mb-0">
+                                    {% if page_obj.has_previous %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ q }}&branch_id={{ selected_branch }}&department_id={{ selected_department }}&is_active={{ selected_active }}">
+                                                <i class="ti ti-chevron-left"></i>
+                                            </a>
+                                        </li>
+                                    {% else %}
+                                        <li class="page-item disabled"><span class="page-link"><i class="ti ti-chevron-left"></i></span></li>
+                                    {% endif %}
+
+                                    {% for num in page_obj.paginator.page_range %}
+                                        {% if num == page_obj.number %}
+                                            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                                        {% elif num > page_obj.number|add:-3 and num < page_obj.number|add:3 %}
+                                            <li class="page-item">
+                                                <a class="page-link" href="?page={{ num }}&q={{ q }}&branch_id={{ selected_branch }}&department_id={{ selected_department }}&is_active={{ selected_active }}">{{ num }}</a>
+                                            </li>
+                                        {% endif %}
+                                    {% endfor %}
+
+                                    {% if page_obj.has_next %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ q }}&branch_id={{ selected_branch }}&department_id={{ selected_department }}&is_active={{ selected_active }}">
+                                                <i class="ti ti-chevron-right"></i>
+                                            </a>
+                                        </li>
+                                    {% else %}
+                                        <li class="page-item disabled"><span class="page-link"><i class="ti ti-chevron-right"></i></span></li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- container -->
+
+    <footer class="footer">
+        <div class="page-container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <script>document.write(new Date().getFullYear())</script> © Boron - By
+                    <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-md-end footer-links d-none d-md-block">
+                        <a href="javascript: void(0);">About</a>
+                        <a href="javascript: void(0);">Support</a>
+                        <a href="javascript: void(0);">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete employee
+                <strong id="deleteName"></strong>? This action cannot be undone.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                <form method="post" id="deleteForm" action="">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="ti ti-trash me-1"></i>Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var deleteModalEl = document.getElementById("deleteModal");
+    var deleteModal = new bootstrap.Modal(deleteModalEl);
+    var deleteForm = document.getElementById("deleteForm");
+    var deleteName = document.getElementById("deleteName");
+
+    document.querySelectorAll(".delete-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-id");
+            var name = btn.getAttribute("data-name");
+            deleteName.textContent = name;
+            deleteForm.action = "/branch/employees/delete/" + id + "/";
+            deleteModal.show();
+        });
+    });
+});
+</script>
+
+{% endblock %}

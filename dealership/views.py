@@ -117,3 +117,7 @@ def logout_dealership(request):
         del request.session["dealership_id"]    
         messages.success(request, "You have been logged out successfully.")
     return redirect("dealership:dealerauth")
+
+
+
+# Android Functions

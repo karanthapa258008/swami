@@ -12,4 +12,10 @@ urlpatterns=[
     path("edit_branch/<int:id>", views.edit_branch, name="edit_branch"),
     path("delete_branch/<int:id>", views.delete_branch, name="delete_branch"),
     path("logout_dealrship", views.logout_dealership, name="logout_dealership"),
+
+
+
+
+    # android Urls
+    
 ]

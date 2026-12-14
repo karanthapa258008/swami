@@ -1,0 +1,231 @@
+{% extends "branch/layout.html" %}
+{% block content %}
+
+<div class="page-content">
+    <div class="page-container">
+
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">New Service Appointment</h4>
+            </div>
+            <div class="text-end">
+                <ol class="breadcrumb m-0 py-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Boron</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'branch:appointment_list' %}">Appointments</a></li>
+                    <li class="breadcrumb-item active">New Appointment</li>
+                </ol>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed">
+                        <h4 class="header-title mb-0">Appointment Details</h4>
+                    </div>
+
+                    <div class="card-body">
+                        <p class="text-muted">
+                            Fill in the details below to book a service appointment. Fields marked with
+                            <span class="text-danger">*</span> are required.
+                        </p>
+
+                        <form method="post" action="">
+                            {% csrf_token %}
+                            <div class="row">
+                                <!-- LEFT: Vehicle & Customer -->
+                                <div class="col-lg-6">
+                                    <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Vehicle & Customer</h5>
+
+                                    <!-- Customer -->
+                                    <div class="mb-3">
+                                        <label for="customer_id" class="form-label">
+                                            Customer <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="d-flex gap-2 align-items-start">
+                                            <div class="flex-grow-1">
+                                                <select class="form-select" id="customer_id" name="customer_id" required>
+                                                    <option value="" selected disabled>Select Customer</option>
+                                                    {% for c in customers %}
+                                                        <option value="{{ c.id }}">{{ c.name }} — {{ c.phone_primary }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                            <a href="{% url 'branch:customer_register' %}"
+                                                    class="btn btn-primary flex-shrink-0"
+                                                    id="addCustomerBtn"
+                                                    title="Add new customer">
+                                                +
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Vehicle -->
+                                    <div class="mb-3">
+                                        <label for="vehicle_id" class="form-label">
+                                            Vehicle <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="d-flex gap-2 align-items-start">
+                                            <div class="flex-grow-1">
+                                                <select class="form-select" id="vehicle_id" name="vehicle_id" required>
+                                                    <option value="" selected disabled>Select Vehicle</option>
+                                                    {% for v in vehicles %}
+                                                        <option value="{{ v.id }}" data-customer="{{ v.customer_id_id }}">
+                                                            {{ v.make }} {{ v.model }} — {{ v.registration_number }} ({{ v.customer_id.name }})
+                                                        </option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                            <a href="{% url 'branch:vehicle_create' %}"
+                                               class="btn btn-primary flex-shrink-0"
+                                               id="addVehicleBtn"
+                                               title="Add new vehicle">
+                                                +
+                                        </a>
+                                        </div>
+                                        <small class="text-muted">Vehicle list is auto-filtered based on selected customer.</small>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="branch_id" class="form-label">Branch <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="branch_id" name="branch_id" required>
+                                            <option value="" selected disabled>Select Branch</option>
+                                            {% for b in branches %}
+                                                <option value="{{ b.id }}">{{ b.name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- RIGHT: Appointment Info -->
+                                <div class="col-lg-6">
+                                    <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Appointment Info</h5>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="appointment_date" class="form-label">Date <span class="text-danger">*</span></label>
+                                                <input type="date" id="appointment_date" name="appointment_date"
+                                                       class="form-control" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="appointment_time" class="form-label">Time <span class="text-danger">*</span></label>
+                                                <input type="time" id="appointment_time" name="appointment_time"
+                                                       class="form-control" required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="service_type" class="form-label">Service Type <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="service_type" name="service_type" required>
+                                            <option value="" selected disabled>Select Service Type</option>
+                                            {% for t in service_type_choices %}
+                                                <option value="{{ t }}">{{ t }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="service_adviser" class="form-label">Service Adviser <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="service_adviser" name="service_adviser" required>
+                                            <option value="" selected disabled>Select Adviser</option>
+                                            {% for e in advisers %}
+                                                <option value="{{ e.id }}">{{ e.name }} — {{ e.designation }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="status" class="form-label">Status</label>
+                                        <select class="form-select" id="status" name="status">
+                                            {% for s in status_choices %}
+                                                <option value="{{ s }}" {% if s == "Pending" %}selected{% endif %}>{{ s }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Customer Complaint -->
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <div class="mb-3">
+                                        <label for="customer_complaint" class="form-label">Customer Complaint / Notes</label>
+                                        <textarea class="form-control" id="customer_complaint" name="customer_complaint"
+                                                  rows="4" placeholder="Describe the issue or reason for service..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="{% url 'branch:appointment_list' %}" class="btn btn-light">
+                                    <i class="ti ti-x me-1"></i>Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="ti ti-check me-1"></i>Book Appointment
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="page-container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <script>document.write(new Date().getFullYear())</script> © Boron - By
+                    <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-md-end footer-links d-none d-md-block">
+                        <a href="javascript: void(0);">About</a>
+                        <a href="javascript: void(0);">Support</a>
+                        <a href="javascript: void(0);">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<!-- Auto-filter vehicles by selected customer -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var customerSelect = document.getElementById("customer_id");
+    var vehicleSelect = document.getElementById("vehicle_id");
+    if (!customerSelect || !vehicleSelect) return;
+
+    var allOptions = Array.prototype.slice.call(vehicleSelect.querySelectorAll("option"));
+
+    customerSelect.addEventListener("change", function () {
+        var selectedCustomer = this.value;
+        vehicleSelect.innerHTML = '<option value="" selected disabled>Select Vehicle</option>';
+
+        allOptions.forEach(function (opt) {
+            if (!opt.value) return;
+            if (opt.getAttribute("data-customer") === selectedCustomer) {
+                vehicleSelect.appendChild(opt.cloneNode(true));
+            }
+        });
+    });
+});
+</script>
+
+{% endblock %}

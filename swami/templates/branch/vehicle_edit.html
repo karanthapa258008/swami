@@ -1,0 +1,429 @@
+{% extends "branch/layout.html" %}
+{% block content %}
+
+<div class="page-content">
+    <div class="page-container">
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">Edit Vehicle</h4>
+            </div>
+            <div class="text-end">
+                <ol class="breadcrumb m-0 py-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Boron</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'branch:vehicle_list' %}">Vehicles</a></li>
+                    <li class="breadcrumb-item active">Edit</li>
+                </ol>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex justify-content-between align-items-center">
+                        <h4 class="header-title mb-0">Vehicle Information</h4>
+                        <span class="badge bg-warning-subtle text-warning">
+                            <i class="ti ti-pencil me-1"></i>Editing #{{ vehicle.id }}
+                        </span>
+                    </div>
+
+                    <div class="card-body">
+                        <form method="post" action="" enctype="multipart/form-data" id="vehicleWizardForm">
+                            {% csrf_token %}
+                            <div id="progressbarwizard">
+                                <ul class="nav nav-pills nav-justified form-wizard-header mb-3">
+                                    <li class="nav-item"><a href="#step-basic" data-bs-toggle="tab" class="nav-link rounded-0 py-2 active"><i class="ti ti-car me-1"></i><span class="d-none d-sm-inline">Basic</span></a></li>
+                                    <li class="nav-item"><a href="#step-registration" data-bs-toggle="tab" class="nav-link rounded-0 py-2"><i class="ti ti-id me-1"></i><span class="d-none d-sm-inline">Registration</span></a></li>
+                                    <li class="nav-item"><a href="#step-insurance" data-bs-toggle="tab" class="nav-link rounded-0 py-2"><i class="ti ti-shield me-1"></i><span class="d-none d-sm-inline">Insurance & Warranty</span></a></li>
+                                    <li class="nav-item"><a href="#step-documents" data-bs-toggle="tab" class="nav-link rounded-0 py-2"><i class="ti ti-file-certificate me-1"></i><span class="d-none d-sm-inline">Documents</span></a></li>
+                                </ul>
+
+                                <div class="tab-content b-0 mb-0">
+                                    <div id="bar" class="progress mb-3" style="height: 7px;">
+                                        <div class="bar progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 25%;"></div>
+                                    </div>
+
+                                    <!-- STEP 1: BASIC -->
+                                    <div class="tab-pane active show" id="step-basic">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Ownership</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Customer <span class="text-danger">*</span></label>
+                                                    <select class="form-select" name="customer_id" required>
+                                                        <option value="" disabled>Select Customer</option>
+                                                        {% for c in customers %}
+                                                            <option value="{{ c.id }}" {% if vehicle.customer_id_id == c.id %}selected{% endif %}>{{ c.name }} — {{ c.phone_primary }}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Branch <span class="text-danger">*</span></label>
+                                                    <select class="form-select" name="branch_id" required>
+                                                        <option value="" disabled>Select Branch</option>
+                                                        {% for b in branches %}
+                                                            <option value="{{ b.id }}" {% if vehicle.branch_id_id == b.id %}selected{% endif %}>{{ b.name }}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-6">
+                                                <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Vehicle Details</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Make <span class="text-danger">*</span></label>
+                                                    <input type="text" name="make" class="form-control" value="{{ vehicle.make }}" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Model <span class="text-danger">*</span></label>
+                                                    <input type="text" name="model" class="form-control" value="{{ vehicle.model }}" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Variant <span class="text-danger">*</span></label>
+                                                    <input type="text" name="variant" class="form-control" value="{{ vehicle.variant }}" required>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Color <span class="text-danger">*</span></label>
+                                                            <input type="text" name="color" class="form-control" value="{{ vehicle.color }}" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Fuel Type <span class="text-danger">*</span></label>
+                                                            <select class="form-select" name="fuel_type" required>
+                                                                <option value="" disabled>Select</option>
+                                                                <option value="Petrol" {% if vehicle.fuel_type == "Petrol" %}selected{% endif %}>Petrol</option>
+                                                                <option value="Diesel" {% if vehicle.fuel_type == "Diesel" %}selected{% endif %}>Diesel</option>
+                                                                <option value="Electric" {% if vehicle.fuel_type == "Electric" %}selected{% endif %}>Electric</option>
+                                                                <option value="CNG" {% if vehicle.fuel_type == "CNG" %}selected{% endif %}>CNG</option>
+                                                                <option value="Hybrid" {% if vehicle.fuel_type == "Hybrid" %}selected{% endif %}>Hybrid</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Transmission <span class="text-danger">*</span></label>
+                                                    <select class="form-select" name="transmission_type" required>
+                                                        <option value="" disabled>Select</option>
+                                                        <option value="Manual" {% if vehicle.transmission_type == "Manual" %}selected{% endif %}>Manual</option>
+                                                        <option value="Automatic" {% if vehicle.transmission_type == "Automatic" %}selected{% endif %}>Automatic</option>
+                                                        <option value="AMT" {% if vehicle.transmission_type == "AMT" %}selected{% endif %}>AMT</option>
+                                                        <option value="CVT" {% if vehicle.transmission_type == "CVT" %}selected{% endif %}>CVT</option>
+                                                        <option value="DCT" {% if vehicle.transmission_type == "DCT" %}selected{% endif %}>DCT</option>
+                                                    </select>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Manufacturing Year <span class="text-danger">*</span></label>
+                                                            <input type="number" name="manufacturing_year" class="form-control" value="{{ vehicle.manufacturing_year }}" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Manufacturing Month <span class="text-danger">*</span></label>
+                                                            <input type="number" name="manufacturer_month" class="form-control" value="{{ vehicle.manufacturer_month }}" min="1" max="12" required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- STEP 2: REGISTRATION -->
+                                    <div class="tab-pane" id="step-registration">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Registration & IDs</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Registration Number <span class="text-danger">*</span></label>
+                                                    <input type="text" name="registration_number" class="form-control" value="{{ vehicle.registration_number }}" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Registration Date <span class="text-danger">*</span></label>
+                                                    <input type="date" name="registration_date" class="form-control" value="{{ vehicle.registration_date|date:'Y-m-d' }}" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">VIN Number <span class="text-danger">*</span></label>
+                                                    <input type="text" name="vin_number" class="form-control" value="{{ vehicle.vin_number }}" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Chassis & Engine</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Chassis Number <span class="text-danger">*</span></label>
+                                                    <input type="text" name="chassis_number" class="form-control" value="{{ vehicle.chassis_number }}" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Engine Number <span class="text-danger">*</span></label>
+                                                    <input type="text" name="engine_number" class="form-control" value="{{ vehicle.engine_number }}" required>
+                                                </div>
+                                                <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2 mt-4">Purchase Info</h5>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Purchase Date <span class="text-danger">*</span></label>
+                                                    <input type="date" name="purchase_date" class="form-control" value="{{ vehicle.purchase_date|date:'Y-m-d' }}" required>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Purchase Price <span class="text-danger">*</span></label>
+                                                            <input type="number" step="0.01" name="purchase_price" class="form-control" value="{{ vehicle.purchase_price }}" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Odometer Reading <span class="text-danger">*</span></label>
+                                                            <input type="number" name="odometer_reading" class="form-control" value="{{ vehicle.odometer_reading }}" required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Status</label>
+                                                    <select class="form-select" name="is_active">
+                                                        <option value="1" {% if vehicle.is_active == 1 %}selected{% endif %}>Active</option>
+                                                        <option value="0" {% if vehicle.is_active == 0 %}selected{% endif %}>Inactive</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- STEP 3: INSURANCE & WARRANTY -->
+                                    <div class="tab-pane" id="step-insurance">
+                                        <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Insurance</h5>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3"><label class="form-label">Provider Name</label>
+                                                    <input type="text" name="ins_provider_name" class="form-control" value="{{ insurance.provider_name|default:'' }}"></div>
+                                                <div class="mb-3"><label class="form-label">Policy Number</label>
+                                                    <input type="text" name="ins_policy_number" class="form-control" value="{{ insurance.policy_number|default:'' }}"></div>
+                                                <div class="mb-3"><label class="form-label">Policy Type</label>
+                                                    <select name="ins_policy_type" class="form-select">
+                                                        <option value="">Select</option>
+                                                        <option value="Comprehensive" {% if insurance.policy_type == "Comprehensive" %}selected{% endif %}>Comprehensive</option>
+                                                        <option value="Third Party" {% if insurance.policy_type == "Third Party" %}selected{% endif %}>Third Party</option>
+                                                        <option value="Zero Dep" {% if insurance.policy_type == "Zero Dep" %}selected{% endif %}>Zero Dep</option>
+                                                    </select></div>
+                                                <div class="mb-3"><label class="form-label">Start Date</label>
+                                                    <input type="date" name="ins_start_date" class="form-control" value="{{ insurance.policy_start_date|date:'Y-m-d' }}"></div>
+                                                <div class="mb-3"><label class="form-label">End Date</label>
+                                                    <input type="date" name="ins_end_date" class="form-control" value="{{ insurance.policy_end_date|date:'Y-m-d' }}"></div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3"><label class="form-label">Premium Amount</label>
+                                                    <input type="number" step="0.01" name="ins_premium_amount" class="form-control" value="{{ insurance.premium_amount|default:'' }}"></div>
+                                                <div class="mb-3"><label class="form-label">Insured Amount</label>
+                                                    <input type="number" step="0.01" name="ins_insured_amount" class="form-control" value="{{ insurance.insured_amount|default:'' }}"></div>
+                                                <div class="mb-3"><label class="form-label">Agent Name</label>
+                                                    <input type="text" name="ins_agent_name" class="form-control" value="{{ insurance.agent_name|default:'' }}"></div>
+                                                <div class="mb-3"><label class="form-label">Agent Contact</label>
+                                                    <input type="text" name="ins_agent_contact" class="form-control" value="{{ insurance.agent_contact|default:'' }}"></div>
+                                                <div class="mb-3"><label class="form-label">Agent Email</label>
+                                                    <input type="email" name="ins_agent_email" class="form-control" value="{{ insurance.agent_email|default:'' }}"></div>
+                                                <div class="mb-3"><label class="form-label">Replace Document</label>
+                                                    <input type="file" name="ins_document_file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                                                    {% if insurance.document_file %}<small class="text-muted">Current: <a href="{{ insurance.document_file.url }}" target="_blank">View</a></small>{% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2 mt-4">Warranty</h5>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3"><label class="form-label">Warranty Provider</label>
+                                                    <input type="text" name="war_provider" class="form-control" value="{{ warranty.warranty_provider|default:'' }}"></div>
+                                                <div class="mb-3"><label class="form-label">Warranty Type</label>
+                                                    <input type="text" name="war_type" class="form-control" value="{{ warranty.warranty_type|default:'' }}"></div>
+                                                <div class="mb-3"><label class="form-label">Start Date</label>
+                                                    <input type="date" name="war_start_date" class="form-control" value="{{ warranty.warranty_start_date|date:'Y-m-d' }}"></div>
+                                                <div class="mb-3"><label class="form-label">End Date</label>
+                                                    <input type="date" name="war_end_date" class="form-control" value="{{ warranty.warranty_end_date|date:'Y-m-d' }}"></div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3"><label class="form-label">Kilometer Limit</label>
+                                                    <input type="number" name="war_km_limit" class="form-control" value="{{ warranty.kilometer_limit|default:'' }}"></div>
+                                                <div class="mb-3"><label class="form-label">Warranty Terms</label>
+                                                    <textarea name="war_terms" class="form-control" rows="3">{{ warranty.warranty_terms|default:'' }}</textarea></div>
+                                                <div class="mb-3"><label class="form-label">Replace Document</label>
+                                                    <input type="file" name="war_document_file" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                                                    {% if warranty.document_file %}<small class="text-muted">Current: <a href="{{ warranty.document_file.url }}" target="_blank">View</a></small>{% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- STEP 4: DOCUMENTS -->
+                                    <div class="tab-pane" id="step-documents">
+                                        <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Vehicle Documents</h5>
+                                        <div id="documents-wrapper">
+                                            {% for doc in documents %}
+                                            <div class="document-row border rounded p-3 mb-3 bg-light bg-opacity-50">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Document Type</label>
+                                                            <select class="form-select" name="doc_document_type[]">
+                                                                <option value="" disabled>Select Type</option>
+                                                                <option value="RC" {% if doc.document_type == "RC" %}selected{% endif %}>RC Book</option>
+                                                                <option value="Insurance" {% if doc.document_type == "Insurance" %}selected{% endif %}>Insurance</option>
+                                                                <option value="PUC" {% if doc.document_type == "PUC" %}selected{% endif %}>PUC Certificate</option>
+                                                                <option value="Fitness" {% if doc.document_type == "Fitness" %}selected{% endif %}>Fitness Certificate</option>
+                                                                <option value="Road Tax" {% if doc.document_type == "Road Tax" %}selected{% endif %}>Road Tax Receipt</option>
+                                                                <option value="Invoice" {% if doc.document_type == "Invoice" %}selected{% endif %}>Purchase Invoice</option>
+                                                                <option value="Other" {% if doc.document_type == "Other" %}selected{% endif %}>Other</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Document Number</label>
+                                                            <input type="text" name="doc_document_number[]" class="form-control" value="{{ doc.document_number }}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2">
+                                                            <label class="form-label">Upload File</label>
+                                                            <input type="file" name="doc_document_file[]" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                                                            {% if doc.document_file %}<small class="text-muted">Current: <a href="{{ doc.document_file.url }}" target="_blank">View</a></small>{% endif %}
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2"><label class="form-label">Issued Date</label>
+                                                            <input type="date" name="doc_issued_date[]" class="form-control" value="{{ doc.issued_date|date:'Y-m-d' }}"></div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2"><label class="form-label">Expiry Date</label>
+                                                            <input type="date" name="doc_expiry_date[]" class="form-control" value="{{ doc.expiry_date|date:'Y-m-d' }}"></div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2"><label class="form-label">Remarks</label>
+                                                            <input type="text" name="doc_remarks[]" class="form-control" value="{{ doc.remarks|default:'' }}"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-end mt-2">
+                                                    <button type="button" class="btn btn-sm btn-soft-danger remove-document">
+                                                        <i class="ti ti-trash me-1"></i>Remove
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            {% empty %}
+                                            <div class="document-row border rounded p-3 mb-3 bg-light bg-opacity-50">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2"><label class="form-label">Document Type</label>
+                                                            <select class="form-select" name="doc_document_type[]">
+                                                                <option value="" selected disabled>Select Type</option>
+                                                                <option value="RC">RC Book</option>
+                                                                <option value="Insurance">Insurance</option>
+                                                                <option value="PUC">PUC Certificate</option>
+                                                                <option value="Fitness">Fitness Certificate</option>
+                                                                <option value="Road Tax">Road Tax Receipt</option>
+                                                                <option value="Invoice">Purchase Invoice</option>
+                                                                <option value="Other">Other</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2"><label class="form-label">Document Number</label>
+                                                            <input type="text" name="doc_document_number[]" class="form-control"></div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2"><label class="form-label">Upload File</label>
+                                                            <input type="file" name="doc_document_file[]" class="form-control" accept=".pdf,.jpg,.jpeg,.png"></div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2"><label class="form-label">Issued Date</label>
+                                                            <input type="date" name="doc_issued_date[]" class="form-control"></div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2"><label class="form-label">Expiry Date</label>
+                                                            <input type="date" name="doc_expiry_date[]" class="form-control"></div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-2"><label class="form-label">Remarks</label>
+                                                            <input type="text" name="doc_remarks[]" class="form-control"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="text-end mt-2">
+                                                    <button type="button" class="btn btn-sm btn-soft-danger remove-document">
+                                                        <i class="ti ti-trash me-1"></i>Remove
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+                                        <button type="button" class="btn btn-sm btn-soft-primary" id="add-document">
+                                            <i class="ti ti-plus me-1"></i>Add Another Document
+                                        </button>
+                                    </div>
+
+                                    <!-- NAVIGATION -->
+                                    <div class="d-flex wizard justify-content-between flex-wrap gap-2 mt-3">
+                                        <div class="first">
+                                            <button type="button" id="wizFirst" class="btn btn-primary">
+                                                <i class="ti ti-chevrons-left me-1"></i>First
+                                            </button>
+                                        </div>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <div class="previous">
+                                                <button type="button" id="wizPrev" class="btn btn-primary">
+                                                    <i class="ti ti-arrow-left me-1"></i>Back
+                                                </button>
+                                            </div>
+                                            <div class="next">
+                                                <button type="button" id="wizNext" class="btn btn-primary">
+                                                    Next<i class="ti ti-arrow-right ms-1"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="last">
+                                            <button type="submit" class="btn btn-success">
+                                                <i class="ti ti-check me-1"></i>Update Vehicle
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="page-container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <script>document.write(new Date().getFullYear())</script> © Boron - By
+                    <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-md-end footer-links d-none d-md-block">
+                        <a href="javascript: void(0);">About</a>
+                        <a href="javascript: void(0);">Support</a>
+                        <a href="javascript: void(0);">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<!-- Wizard JS: same as vehicle_create.html -->
+<script>
+/* ... same wizard JS as create ... */
+</script>
+
+{% endblock %}

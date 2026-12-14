@@ -1,0 +1,418 @@
+{% extends "branch/layout.html" %}
+{% block content %}
+
+<div class="page-content">
+    <div class="page-container">
+
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">Vehicle Details</h4>
+            </div>
+            <div class="text-end">
+                <ol class="breadcrumb m-0 py-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Boron</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'branch:vehicle_list' %}">Vehicles</a></li>
+                    <li class="breadcrumb-item active">{{ vehicle.make }} {{ vehicle.model }}</li>
+                </ol>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row">
+            <!-- LEFT: Profile -->
+            <div class="col-xl-4 col-lg-5">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div class="avatar-xl mx-auto mb-3">
+                            <span class="avatar-title bg-primary-subtle text-primary rounded-circle">
+                                <i class="ti ti-car fs-40"></i>
+                            </span>
+                        </div>
+
+                        <h4 class="mb-1">{{ vehicle.make }} {{ vehicle.model }}</h4>
+                        <p class="text-muted mb-2">
+                            <i class="ti ti-id me-1"></i>{{ vehicle.registration_number }}
+                        </p>
+
+                        <div class="mb-3">
+                            {% if vehicle.is_active == 1 %}
+                                <span class="badge bg-success-subtle text-success fs-12">
+                                    <i class="ti ti-circle-filled fs-8 me-1"></i>Active
+                                </span>
+                            {% else %}
+                                <span class="badge bg-danger-subtle text-danger fs-12">
+                                    <i class="ti ti-circle-filled fs-8 me-1"></i>Inactive
+                                </span>
+                            {% endif %}
+                            <span class="badge bg-info-subtle text-info fs-12 ms-1">{{ vehicle.fuel_type }}</span>
+                            <span class="badge bg-secondary-subtle text-secondary fs-12 ms-1">{{ vehicle.transmission_type }}</span>
+                        </div>
+
+                        <div class="d-flex justify-content-center gap-2">
+                            <a href="{% url 'branch:vehicle_edit' vehicle.id %}" class="btn btn-primary btn-sm">
+                                <i class="ti ti-pencil me-1"></i>Edit
+                            </a>
+                            <a href="{% url 'branch:vehicle_list' %}" class="btn btn-light btn-sm">
+                                <i class="ti ti-arrow-left me-1"></i>Back
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card-body border-top border-dashed">
+                        <h5 class="fs-15 fw-bold mb-3">Owner Information</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-3 d-flex">
+                                <i class="ti ti-user text-primary fs-18 me-2"></i>
+                                <div>
+                                    <div class="text-muted fs-12">Customer</div>
+                                    <a href="{% url 'branch:customer_detail' vehicle.customer_id.id %}"
+                                       class="fw-medium text-reset">{{ vehicle.customer_id.name }}</a>
+                                </div>
+                            </li>
+                            <li class="mb-3 d-flex">
+                                <i class="ti ti-phone text-primary fs-18 me-2"></i>
+                                <div>
+                                    <div class="text-muted fs-12">Primary Phone</div>
+                                    <div class="fw-medium">{{ vehicle.customer_id.phone_primary }}</div>
+                                </div>
+                            </li>
+                            <li class="d-flex">
+                                <i class="ti ti-mail text-primary fs-18 me-2"></i>
+                                <div>
+                                    <div class="text-muted fs-12">Email</div>
+                                    <div class="fw-medium">{{ vehicle.customer_id.email }}</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card-body border-top border-dashed bg-light bg-opacity-25">
+                        <div class="d-flex justify-content-between fs-13">
+                            <span class="text-muted"><i class="ti ti-clock me-1"></i>Created:</span>
+                            <span class="fw-medium">{{ vehicle.created_at|date:"d M Y" }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between fs-13 mt-1">
+                            <span class="text-muted"><i class="ti ti-refresh me-1"></i>Updated:</span>
+                            <span class="fw-medium">{{ vehicle.updated_at|date:"d M Y" }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Tabs -->
+            <div class="col-xl-8 col-lg-7">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed p-0">
+                        <ul class="nav nav-tabs nav-bordered nav-justified mb-0">
+                            <li class="nav-item">
+                                <a href="#tab-specs" data-bs-toggle="tab" class="nav-link active py-3">
+                                    <i class="ti ti-info-circle me-1"></i><span class="d-none d-sm-inline">Specs</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#tab-insurance" data-bs-toggle="tab" class="nav-link py-3">
+                                    <i class="ti ti-shield me-1"></i><span class="d-none d-sm-inline">Insurance</span>
+                                    <span class="badge bg-primary-subtle text-primary ms-1">{{ insurances|length }}</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#tab-warranty" data-bs-toggle="tab" class="nav-link py-3">
+                                    <i class="ti ti-award me-1"></i><span class="d-none d-sm-inline">Warranty</span>
+                                    <span class="badge bg-primary-subtle text-primary ms-1">{{ warranties|length }}</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#tab-documents" data-bs-toggle="tab" class="nav-link py-3">
+                                    <i class="ti ti-file-certificate me-1"></i><span class="d-none d-sm-inline">Docs</span>
+                                    <span class="badge bg-primary-subtle text-primary ms-1">{{ documents|length }}</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="tab-content">
+
+                            <!-- SPECS -->
+                            <div class="tab-pane active show" id="tab-specs">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1"><i class="ti ti-id me-1"></i>VIN</div>
+                                            <div class="fw-semibold">{{ vehicle.vin_number }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1"><i class="ti ti-id-badge me-1"></i>Registration No</div>
+                                            <div class="fw-semibold">{{ vehicle.registration_number }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1"><i class="ti ti-number me-1"></i>Chassis No</div>
+                                            <div class="fw-semibold">{{ vehicle.chassis_number }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1"><i class="ti ti-engine me-1"></i>Engine No</div>
+                                            <div class="fw-semibold">{{ vehicle.engine_number }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1">Make</div>
+                                            <div class="fw-semibold">{{ vehicle.make }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1">Model</div>
+                                            <div class="fw-semibold">{{ vehicle.model }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1">Variant</div>
+                                            <div class="fw-semibold">{{ vehicle.variant }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1">Color</div>
+                                            <div class="fw-semibold">{{ vehicle.color }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1">Manufacturing</div>
+                                            <div class="fw-semibold">{{ vehicle.manufacturer_month }}/{{ vehicle.manufacturing_year }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1">Odometer</div>
+                                            <div class="fw-semibold">{{ vehicle.odometer_reading }} km</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1">Registration Date</div>
+                                            <div class="fw-semibold">{{ vehicle.registration_date|date:"d M Y" }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1">Purchase Date</div>
+                                            <div class="fw-semibold">{{ vehicle.purchase_date|date:"d M Y" }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1">Purchase Price</div>
+                                            <div class="fw-semibold">₹{{ vehicle.purchase_price }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="border rounded p-3">
+                                            <div class="text-muted fs-12 mb-1">Branch</div>
+                                            <div class="fw-semibold">{{ vehicle.branch_id.name|default:"—" }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- INSURANCE -->
+                            <div class="tab-pane" id="tab-insurance">
+                                {% if insurances %}
+                                    {% for ins in insurances %}
+                                    <div class="border rounded p-3 mb-3">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <h6 class="mb-0 fw-semibold">{{ ins.provider_name }}</h6>
+                                                <small class="text-muted">Policy: {{ ins.policy_number }}</small>
+                                            </div>
+                                            <span class="badge bg-primary-subtle text-primary">{{ ins.policy_type }}</span>
+                                        </div>
+                                        <div class="row g-2 fs-13">
+                                            <div class="col-md-6">
+                                                <span class="text-muted">Start:</span>
+                                                <span class="fw-medium">{{ ins.policy_start_date|date:"d M Y" }}</span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <span class="text-muted">End:</span>
+                                                <span class="fw-medium">{{ ins.policy_end_date|date:"d M Y" }}</span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <span class="text-muted">Premium:</span>
+                                                <span class="fw-medium">₹{{ ins.premium_amount }}</span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <span class="text-muted">Insured:</span>
+                                                <span class="fw-medium">₹{{ ins.insured_amount }}</span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <span class="text-muted">Agent:</span>
+                                                <span class="fw-medium">{{ ins.agent_name|default:"—" }}</span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <span class="text-muted">Contact:</span>
+                                                <span class="fw-medium">{{ ins.agent_contact|default:"—" }}</span>
+                                            </div>
+                                        </div>
+                                        {% if ins.document_file %}
+                                        <div class="mt-2">
+                                            <a href="{{ ins.document_file.url }}" target="_blank" class="btn btn-sm btn-soft-primary">
+                                                <i class="ti ti-file me-1"></i>View Document
+                                            </a>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="text-center text-muted py-5">
+                                        <i class="ti ti-shield-off fs-40 d-block mb-2"></i>
+                                        No insurance record.
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- WARRANTY -->
+                            <div class="tab-pane" id="tab-warranty">
+                                {% if warranties %}
+                                    {% for w in warranties %}
+                                    <div class="border rounded p-3 mb-3">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <h6 class="mb-0 fw-semibold">{{ w.warranty_provider }}</h6>
+                                                <small class="text-muted">{{ w.warranty_type }}</small>
+                                            </div>
+                                        </div>
+                                        <div class="row g-2 fs-13">
+                                            <div class="col-md-6">
+                                                <span class="text-muted">Start:</span>
+                                                <span class="fw-medium">{{ w.warranty_start_date|date:"d M Y" }}</span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <span class="text-muted">End:</span>
+                                                <span class="fw-medium">{{ w.warranty_end_date|date:"d M Y" }}</span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <span class="text-muted">KM Limit:</span>
+                                                <span class="fw-medium">{{ w.kilometer_limit }} km</span>
+                                            </div>
+                                        </div>
+                                        {% if w.warranty_terms %}
+                                        <div class="mt-2">
+                                            <small class="text-muted">{{ w.warranty_terms }}</small>
+                                        </div>
+                                        {% endif %}
+                                        {% if w.document_file %}
+                                        <div class="mt-2">
+                                            <a href="{{ w.document_file.url }}" target="_blank" class="btn btn-sm btn-soft-primary">
+                                                <i class="ti ti-file me-1"></i>View Document
+                                            </a>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="text-center text-muted py-5">
+                                        <i class="ti ti-award-off fs-40 d-block mb-2"></i>
+                                        No warranty record.
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- DOCUMENTS -->
+                            <div class="tab-pane" id="tab-documents">
+                                {% if documents %}
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Type</th>
+                                                    <th>Number</th>
+                                                    <th>Issued</th>
+                                                    <th>Expiry</th>
+                                                    <th>Verified</th>
+                                                    <th>File</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for d in documents %}
+                                                <tr>
+                                                    <td><span class="badge bg-info-subtle text-info">{{ d.document_type }}</span></td>
+                                                    <td>{{ d.document_number }}</td>
+                                                    <td class="text-muted fs-13">{{ d.issued_date|date:"d M Y" }}</td>
+                                                    <td class="text-muted fs-13">{{ d.expiry_date|date:"d M Y" }}</td>
+                                                    <td>
+                                                        {% if d.verified %}
+                                                            <span class="badge bg-success-subtle text-success">Verified</span>
+                                                        {% else %}
+                                                            <span class="badge bg-warning-subtle text-warning">Pending</span>
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if d.document_file %}
+                                                            <a href="{{ d.document_file.url }}" target="_blank" class="btn btn-sm btn-icon btn-soft-primary">
+                                                                <i class="ti ti-eye"></i>
+                                                            </a>
+                                                            <a href="{{ d.document_file.url }}" download class="btn btn-sm btn-icon btn-soft-info">
+                                                                <i class="ti ti-download"></i>
+                                                            </a>
+                                                        {% else %}
+                                                            <span class="text-muted fs-12">—</span>
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                {% else %}
+                                    <div class="text-center text-muted py-5">
+                                        <i class="ti ti-file-off fs-40 d-block mb-2"></i>
+                                        No documents uploaded.
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="page-container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <script>document.write(new Date().getFullYear())</script> © Boron - By
+                    <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-md-end footer-links d-none d-md-block">
+                        <a href="javascript: void(0);">About</a>
+                        <a href="javascript: void(0);">Support</a>
+                        <a href="javascript: void(0);">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+{% endblock %}

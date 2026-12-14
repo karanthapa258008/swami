@@ -1,0 +1,185 @@
+{% extends "branch/layout.html" %}
+{% block content %}
+
+<div class="page-content">
+    <div class="page-container">
+
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">Edit Service Job</h4>
+            </div>
+            <div class="text-end">
+                <ol class="breadcrumb m-0 py-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Boron</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'branch:service_job_list' %}">Service Jobs</a></li>
+                    <li class="breadcrumb-item active">Edit: {{ job.job_card_number }}</li>
+                </ol>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex justify-content-between align-items-center">
+                        <h4 class="header-title mb-0">Service Job Information</h4>
+                        <span class="badge bg-warning-subtle text-warning">
+                            <i class="ti ti-pencil me-1"></i>Editing #{{ job.id }}
+                        </span>
+                    </div>
+
+                    <div class="card-body">
+                        <form method="post" action="">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Job Information</h5>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Job Card Number <span class="text-danger">*</span></label>
+                                        <input type="text" name="job_card_number" class="form-control"
+                                               value="{{ job.job_card_number }}" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Appointment <span class="text-danger">*</span></label>
+                                        <select class="form-select" name="appointment_id" required>
+                                            <option value="" disabled>Select Appointment</option>
+                                            {% for a in appointments %}
+                                                <option value="{{ a.id }}"
+                                                    {% if job.appointment_id_id == a.id %}selected{% endif %}>
+                                                    #{{ a.id }} — {{ a.appointment_date|date:"d M Y" }} —
+                                                    {{ a.vehicle_id.make }} {{ a.vehicle_id.model }} ({{ a.vehicle_id.registration_number }}) —
+                                                    {{ a.customer_id.name }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Technician <span class="text-danger">*</span></label>
+                                        <select class="form-select" name="technitian_id" required>
+                                            <option value="" disabled>Select Technician</option>
+                                            {% for t in technicians %}
+                                                <option value="{{ t.id }}"
+                                                    {% if job.technitian_id_id == t.id %}selected{% endif %}>
+                                                    {{ t.name }} — {{ t.designation }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">Vehicle Condition</h5>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Opening KM</label>
+                                                <input type="text" name="opening_km" class="form-control"
+                                                       value="{{ job.opening_km }}">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Closing KM</label>
+                                                <input type="text" name="closing_km" class="form-control"
+                                                       value="{{ job.closing_km }}">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Fuel Level</label>
+                                        <select class="form-select" name="fuel_level">
+                                            <option value="">Select Fuel Level</option>
+                                            <option value="Empty" {% if job.fuel_level == "Empty" %}selected{% endif %}>Empty</option>
+                                            <option value="1/4" {% if job.fuel_level == "1/4" %}selected{% endif %}>1/4</option>
+                                            <option value="1/2" {% if job.fuel_level == "1/2" %}selected{% endif %}>1/2</option>
+                                            <option value="3/4" {% if job.fuel_level == "3/4" %}selected{% endif %}>3/4</option>
+                                            <option value="Full" {% if job.fuel_level == "Full" %}selected{% endif %}>Full</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Status</label>
+                                                <select class="form-select" name="status">
+                                                    {% for value, label in status_choices %}
+                                                        <option value="{{ value }}" {% if job.status == value %}selected{% endif %}>{{ label }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Priority</label>
+                                                <select class="form-select" name="priority">
+                                                    {% for value, label in priority_choices %}
+                                                        <option value="{{ value }}" {% if job.priority == value %}selected{% endif %}>{{ label }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-light border mt-3">
+                                <div class="d-flex justify-content-between fs-13 mb-1">
+                                    <span class="text-muted"><i class="ti ti-clock me-1"></i>Created:</span>
+                                    <span class="fw-medium">{{ job.created_at|date:"d M Y, H:i" }}</span>
+                                </div>
+                                <div class="d-flex justify-content-between fs-13">
+                                    <span class="text-muted"><i class="ti ti-refresh me-1"></i>Last Updated:</span>
+                                    <span class="fw-medium">{{ job.updated_at|date:"d M Y, H:i" }}</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="{% url 'branch:service_job_list' %}" class="btn btn-light">
+                                    <i class="ti ti-x me-1"></i>Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="ti ti-check me-1"></i>Update Service Job
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="page-container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <script>document.write(new Date().getFullYear())</script> © Boron - By
+                    <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-md-end footer-links d-none d-md-block">
+                        <a href="javascript: void(0);">About</a>
+                        <a href="javascript: void(0);">Support</a>
+                        <a href="javascript: void(0);">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+{% endblock %}

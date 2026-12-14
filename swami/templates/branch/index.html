@@ -1,773 +1,556 @@
 {% extends 'branch/layout.html' %}
 {% load static %}
-{% block title %} Home {% endblock %}
+{% block title %} Dashboard {% endblock %}
 {% block content %}
+
 <div class="page-content">
     <div class="page-container">
-        <div class="row">
-            <div class="col-12">
-                <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column">
-                    <div class="flex-grow-1">
-                        <h4 class="fs-18 text-uppercase fw-bold m-0">Dashboard</h4>
-                    </div>
-                    <div class="mt-3 mt-sm-0">
-                        <form action="javascript:void(0);">
-                            <div class="row g-2 mb-0 align-items-center">
-                                <div class="col-auto">
-                                    <a href="javascript: void(0);" class="btn btn-outline-primary">
-                                        <i class="ti ti-sort-ascending me-1"></i> Sort By
-                                    </a>
-                                </div>
-                                <!--end col-->
-                                <div class="col-sm-auto">
-                                    <div class="input-group">
-                                        <input type="text" class="form-control" data-provider="flatpickr" data-deafult-date="01 May to 31 May" data-date-format="d M" data-range-date="true">
-                                        <span class="input-group-text bg-primary border-primary text-white">
-                                            <i class="ti ti-calendar fs-15"></i>
-                                        </span>
-                                    </div>
-                                </div>
-                                <!--end col-->
-                            </div>
-                            <!--end row-->
-                        </form>
-                    </div>
-                </div><!-- end card header -->
+
+        <!-- Page Title -->
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">Dashboard</h4>
             </div>
-            <!--end col-->
-        </div> <!-- end row-->
+            <div class="text-end">
+                <ol class="breadcrumb m-0 py-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Boron</a></li>
+                    <li class="breadcrumb-item active">Dashboard</li>
+                </ol>
+            </div>
+        </div>
 
-        <div class="row">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- ============================================================ -->
+        <!-- KPI CARDS -->
+        <!-- ============================================================ -->
+        <div class="row row-cols-xxl-4 row-cols-md-2 row-cols-1 text-center">
             <div class="col">
-                <div class="row row-cols-xxl-4 row-cols-md-2 row-cols-1 text-center">
-                    <div class="col">
-                        <div class="card">
-                            <div class="card-body">
-                                <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Total Orders</h5>
-                                <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
-                                    <div class="user-img fs-42 flex-shrink-0">
-                                        <span class="avatar-title text-bg-primary rounded-circle fs-22">
-                                            <iconify-icon icon="solar:case-round-minimalistic-bold-duotone"></iconify-icon>
-                                        </span>
-                                    </div>
-                                    <h3 class="mb-0 fw-bold">687.3k</h3>
-                                </div>
-                                <p class="mb-0 text-muted">
-                                    <span class="text-danger me-2"><i class="ti ti-caret-down-filled"></i> 9.19%</span>
-                                    <span class="text-nowrap">Since last month</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div><!-- end col -->
-
-                    <div class="col">
-                        <div class="card">
-                            <div class="card-body">
-                                <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Total Returns</h5>
-                                <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
-                                    <div class="user-img fs-42 flex-shrink-0">
-                                        <span class="avatar-title text-bg-primary rounded-circle fs-22">
-                                            <iconify-icon icon="solar:bill-list-bold-duotone"></iconify-icon>
-                                        </span>
-                                    </div>
-                                    <h3 class="mb-0 fw-bold">9.62k</h3>
-                                </div>
-                                <p class="mb-0 text-muted">
-                                    <span class="text-success me-2"><i class="ti ti-caret-up-filled"></i> 26.87%</span>
-                                    <span class="text-nowrap">Since last month</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div><!-- end col -->
-
-                    <div class="col">
-                        <div class="card">
-                            <div class="card-body">
-                                <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Avg. Sales Earnings</h5>
-                                <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
-                                    <div class="user-img fs-42 flex-shrink-0">
-                                        <span class="avatar-title text-bg-primary rounded-circle fs-22">
-                                            <iconify-icon icon="solar:wallet-money-bold-duotone"></iconify-icon>
-                                        </span>
-                                    </div>
-                                    <h3 class="mb-0 fw-bold">$98.24 <small class="text-muted">USD</small></h3>
-                                </div>
-                                <p class="mb-0 text-muted">
-                                    <span class="text-success me-2"><i class="ti ti-caret-up-filled"></i> 3.51%</span>
-                                    <span class="text-nowrap">Since last month</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div><!-- end col -->
-
-                    <div class="col">
-                        <div class="card">
-                            <div class="card-body">
-                                <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Number of Visits</h5>
-                                <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
-                                    <div class="user-img fs-42 flex-shrink-0">
-                                        <span class="avatar-title text-bg-primary rounded-circle fs-22">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </span>
-                                    </div>
-                                    <h3 class="mb-0 fw-bold">87.94M</h3>
-                                </div>
-                                <p class="mb-0 text-muted">
-                                    <span class="text-danger me-2"><i class="ti ti-caret-down-filled"></i> 1.05%</span>
-                                    <span class="text-nowrap">Since last month</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div><!-- end col -->
-                </div><!-- end row -->
-
-                <div class="row">
-                    <div class="col-xxl-6">
-                        <div class="card">
-                            <div class="d-flex card-header justify-content-between align-items-center">
-                                <h4 class="header-title">Brands Listing</h4>
-                                <a href="javascript:void(0);" class="btn btn-sm btn-secondary">Add Brand <i class="ti ti-plus ms-1"></i></a>
-                            </div>
-                            <div class="card-body p-0">
-                                <div class="bg-success bg-opacity-10 py-1 text-center">
-                                    <p class="m-0"><b>69</b> Active brands out of <span class="fw-medium">102</span></p>
-                                </div>
-                                <div class="table-responsive">
-                                    <table class="table table-custom table-centered table-sm table-nowrap table-hover mb-0">
-                                        <tbody>
-                                            <tr>
-                                                <td>
-                                                    <div class="d-flex align-items-center">
-                                                        <div class="avatar-md flex-shrink-0 me-2">
-                                                            <span class="avatar-title bg-primary-subtle rounded-circle">
-                                                                <img src="{% static 'assets/images/products/logo/logo-1.svg' %}" alt="" height="22">
-                                                            </span>
-                                                        </div>
-                                                        <div>
-                                                            <span class="text-muted fs-12">Clothing</span> <br />
-                                                            <h5 class="fs-14 mt-1">Zaroan - Brazil</h5>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Established</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal">Since 2020</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Stores</span> <br />
-                                                    <h5 class="fs-14 mt-1 fw-normal">1.5k</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Products</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal">8,950</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Status</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal"><i class="ti ti-circle-filled fs-12 text-success"></i> Active</h5>
-                                                </td>
-                                                <td style="width: 30px;">
-                                                    <div class="dropdown">
-                                                        <a href="#" class="dropdown-toggle text-muted drop-arrow-none card-drop p-0" data-bs-toggle="dropdown" aria-expanded="false">
-                                                            <i class="ti ti-dots-vertical"></i>
-                                                        </a>
-                                                        <div class="dropdown-menu dropdown-menu-end">
-                                                            <a href="javascript:void(0);" class="dropdown-item">Refresh Report</a>
-                                                            <a href="javascript:void(0);" class="dropdown-item">Export Report</a>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td>
-                                                    <div class="d-flex align-items-center">
-                                                        <div class="avatar-md flex-shrink-0 me-2">
-                                                            <span class="avatar-title bg-info-subtle rounded-circle">
-                                                                <img src="{% static 'assets/images/products/logo/logo-4.svg' %}" alt="" height="22">
-                                                            </span>
-                                                        </div>
-                                                        <div>
-                                                            <span class="text-muted fs-12">Clothing</span> <br />
-                                                            <h5 class="fs-14 mt-1">Jocky-Johns - USA</h5>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Established</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal">Since 1985</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Stores</span> <br />
-                                                    <h5 class="fs-14 mt-1 fw-normal">205</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Products</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal">1,258</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Status</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal"><i class="ti ti-circle-filled fs-12 text-success"></i> Active</h5>
-                                                </td>
-                                                <td style="width: 30px;">
-                                                    <div class="dropdown">
-                                                        <a href="#" class="dropdown-toggle text-muted drop-arrow-none card-drop p-0" data-bs-toggle="dropdown" aria-expanded="false">
-                                                            <i class="ti ti-dots-vertical"></i>
-                                                        </a>
-                                                        <div class="dropdown-menu dropdown-menu-end">
-                                                            <a href="javascript:void(0);" class="dropdown-item">Refresh Report</a>
-                                                            <a href="javascript:void(0);" class="dropdown-item">Export Report</a>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td>
-                                                    <div class="d-flex align-items-center">
-                                                        <div class="avatar-md flex-shrink-0 me-2">
-                                                            <span class="avatar-title bg-secondary-subtle rounded-circle">
-                                                                <img src="{% static 'assets/images/products/logo/logo-5.svg' %}" alt="" height="22">
-                                                            </span>
-                                                        </div>
-                                                        <div>
-                                                            <span class="text-muted fs-12">Lifestyle</span> <br />
-                                                            <h5 class="fs-14 mt-1">Ginne - India</h5>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Established</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal">Since 2001</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Stores</span> <br />
-                                                    <h5 class="fs-14 mt-1 fw-normal">89</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Products</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal">338</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Status</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal"><i class="ti ti-circle-filled fs-12 text-success"></i> Active</h5>
-                                                </td>
-                                                <td style="width: 30px;">
-                                                    <div class="dropdown">
-                                                        <a href="#" class="dropdown-toggle text-muted drop-arrow-none card-drop p-0" data-bs-toggle="dropdown" aria-expanded="false">
-                                                            <i class="ti ti-dots-vertical"></i>
-                                                        </a>
-                                                        <div class="dropdown-menu dropdown-menu-end">
-                                                            <a href="javascript:void(0);" class="dropdown-item">Refresh Report</a>
-                                                            <a href="javascript:void(0);" class="dropdown-item">Export Report</a>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td>
-                                                    <div class="d-flex align-items-center">
-                                                        <div class="avatar-md flex-shrink-0 me-2">
-                                                            <span class="avatar-title bg-danger-subtle rounded-circle">
-                                                                <img src="{% static 'assets/images/products/logo/logo-6.svg' %}" alt="" height="22">
-                                                            </span>
-                                                        </div>
-                                                        <div>
-                                                            <span class="text-muted fs-12">Fashion</span> <br />
-                                                            <h5 class="fs-14 mt-1">DDoen - Brazil</h5>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Established</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal">Since 1995</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Stores</span> <br />
-                                                    <h5 class="fs-14 mt-1 fw-normal">650</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Products</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal">6,842</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Status</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal"><i class="ti ti-circle-filled fs-12 text-success"></i> Active</h5>
-                                                </td>
-                                                <td style="width: 30px;">
-                                                    <div class="dropdown">
-                                                        <a href="#" class="dropdown-toggle text-muted drop-arrow-none card-drop p-0" data-bs-toggle="dropdown" aria-expanded="false">
-                                                            <i class="ti ti-dots-vertical"></i>
-                                                        </a>
-                                                        <div class="dropdown-menu dropdown-menu-end">
-                                                            <a href="javascript:void(0);" class="dropdown-item">Refresh Report</a>
-                                                            <a href="javascript:void(0);" class="dropdown-item">Export Report</a>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-
-                                            <tr>
-                                                <td>
-                                                    <div class="d-flex align-items-center">
-                                                        <div class="avatar-md flex-shrink-0 me-2">
-                                                            <span class="avatar-title bg-primary-subtle rounded-circle">
-                                                                <img src="{% static 'assets/images/products/logo/logo-8.svg' %}" alt="" height="22">
-                                                            </span>
-                                                        </div>
-                                                        <div>
-                                                            <span class="text-muted fs-12">Manufacturing</span> <br />
-                                                            <h5 class="fs-14 mt-1">Zoddiak - Canada</h5>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Established</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal">Since 1963</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Stores</span> <br />
-                                                    <h5 class="fs-14 mt-1 fw-normal">109</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Products</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal">952</h5>
-                                                </td>
-                                                <td>
-                                                    <span class="text-muted fs-12">Status</span>
-                                                    <h5 class="fs-14 mt-1 fw-normal"><i class="ti ti-circle-filled fs-12 text-success"></i> Active</h5>
-                                                </td>
-                                                <td style="width: 30px;">
-                                                    <div class="dropdown">
-                                                        <a href="#" class="dropdown-toggle text-muted drop-arrow-none card-drop p-0" data-bs-toggle="dropdown" aria-expanded="false">
-                                                            <i class="ti ti-dots-vertical"></i>
-                                                        </a>
-                                                        <div class="dropdown-menu dropdown-menu-end">
-                                                            <a href="javascript:void(0);" class="dropdown-item">Refresh Report</a>
-                                                            <a href="javascript:void(0);" class="dropdown-item">Export Report</a>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div> <!-- end table-responsive-->
-                            </div> <!-- end card-body-->
-
-                            <div class="card-footer border-0">
-                                <div class="align-items-center justify-content-between row text-center text-sm-start">
-                                    <div class="col-sm">
-                                        <div class="text-muted">
-                                            Showing <span class="fw-semibold">5</span> of <span class="fw-semibold">15</span> Results
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-auto mt-3 mt-sm-0">
-                                        <ul class="pagination pagination-boxed pagination-sm mb-0 justify-content-center">
-                                            <li class="page-item disabled">
-                                                <a href="#" class="page-link"><i class="ti ti-chevron-left"></i></a>
-                                            </li>
-                                            <li class="page-item active">
-                                                <a href="#" class="page-link">1</a>
-                                            </li>
-                                            <li class="page-item">
-                                                <a href="#" class="page-link">2</a>
-                                            </li>
-                                            <li class="page-item">
-                                                <a href="#" class="page-link">3</a>
-                                            </li>
-                                            <li class="page-item">
-                                                <a href="#" class="page-link"><i class="ti ti-chevron-right"></i></a>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div> <!-- -->
-                            </div>
-
-                        </div> <!-- end card-->
-                    </div> <!-- end col-->
-
-                    <div class="col-xxl-6">
-                        <div class="card">
-                            <div class="card-header d-flex flex-wrap align-items-center gap-2 border-bottom border-dashed">
-                                <h4 class="header-title me-auto">Top Selling Products</h4>
-
-                                <div class="d-flex gap-2 justify-content-end text-end">
-                                    <a href="javascript:void(0);" class="btn btn-sm btn-secondary">Import <i class="ti ti-download ms-1"></i></a>
-                                    <a href="javascript:void(0);" class="btn btn-sm btn-primary">Export <i class="ti ti-file-export ms-1"></i></a>
-                                </div>
-                            </div>
-
-                            <div class="card-body p-0">
-                                <div class="table-responsive">
-                                    <table class="table table-custom align-middle table-nowrap table-hover mb-0">
-                                        <tbody>
-                                            <tr>
-                                                <td>
-                                                    <div class="avatar-lg">
-                                                        <img src="{% static 'assets/images/products/p-1.png' %}" alt="Product-1" class="img-fluid rounded-2">
-                                                    </div>
-                                                </td>
-                                                <td class="ps-0">
-                                                    <h5 class="fs-14 my-1"><a href="apps-ecommerce-product-details.html" class="link-reset">ASOS High Waist Tshirt</a></h5>
-                                                    <span class="text-muted fs-12">07 April 2024</span>
-                                                </td>
-                                                <td>
-                                                    <h5 class="fs-14 my-1">$79.49</h5>
-                                                    <span class="text-muted fs-12">Price</span>
-                                                </td>
-                                                <td>
-                                                    <h5 class="fs-14 my-1">82</h5>
-                                                    <span class="text-muted fs-12">Quantity</span>
-                                                </td>
-                                                <td>
-                                                    <div class="d-flex align-items-center justify-content-end">
-                                                        <div class="me-2">
-                                                            <h5 class="fs-14 my-1">$6,518.18</h5>
-                                                            <span class="text-muted fs-12">Amount</span>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    <div class="avatar-lg">
-                                                        <img src="{% static 'assets/images/products/p-7.png' %}" alt="Product-1" class="img-fluid rounded-2">
-                                                    </div>
-                                                </td>
-                                                <td class="ps-0">
-                                                    <h5 class="fs-14 my-1"><a href="apps-ecommerce-product-details.html" class="link-reset">Marco Single Sofa</a></h5>
-                                                    <span class="text-muted fs-12">25 March 2024</span>
-                                                </td>
-                                                <td>
-                                                    <h5 class="fs-14 my-1">$128.50</h5>
-                                                    <span class="text-muted fs-12">Price</span>
-                                                </td>
-                                                <td>
-                                                    <h5 class="fs-14 my-1">37</h5>
-                                                    <span class="text-muted fs-12">Quantity</span>
-                                                </td>
-                                                <td>
-                                                    <div class="d-flex align-items-center justify-content-end">
-                                                        <div class="me-2">
-                                                            <h5 class="fs-14 my-1">$4,754.50</h5>
-                                                            <span class="text-muted fs-12">Amount</span>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    <div class="avatar-lg">
-                                                        <img src="{% static 'assets/images/products/p-4.png' %}" alt="Product-1" class="img-fluid rounded-2">
-                                                    </div>
-                                                </td>
-                                                <td class="ps-0">
-                                                    <h5 class="fs-14 my-1"><a href="apps-ecommerce-product-details.html" class="link-reset">Smart Headphone </a></h5>
-                                                    <span class="text-muted fs-12">17 March 2024</span>
-                                                </td>
-                                                <td>
-                                                    <h5 class="fs-14 my-1">$39.99</h5>
-                                                    <span class="text-muted fs-12">Price</span>
-                                                </td>
-                                                <td>
-                                                    <h5 class="fs-14 my-1">64</h5>
-                                                    <span class="text-muted fs-12">Quantity</span>
-                                                </td>
-                                                <td>
-                                                    <div class="d-flex align-items-center justify-content-end">
-                                                        <div class="me-2">
-                                                            <h5 class="fs-14 my-1">$2,559.36</h5>
-                                                            <span class="text-muted fs-12">Amount</span>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    <div class="avatar-lg">
-                                                        <img src="{% static 'assets/images/products/p-5.png' %}" alt="Product-1" class="img-fluid rounded-2">
-                                                    </div>
-                                                </td>
-                                                <td class="ps-0">
-                                                    <h5 class="fs-14 my-1"><a href="apps-ecommerce-product-details.html" class="link-reset">Lightweight Jacket</a></h5>
-                                                    <span class="text-muted fs-12">12 March 2024</span>
-                                                </td>
-                                                <td>
-                                                    <h5 class="fs-14 my-1">$20.00</h5>
-                                                    <span class="text-muted fs-12">Price</span>
-                                                </td>
-                                                <td>
-                                                    <h5 class="fs-14 my-1">184</h5>
-                                                    <span class="text-muted fs-12">Quantity</span>
-                                                </td>
-                                                <td>
-                                                    <div class="d-flex align-items-center justify-content-end">
-                                                        <div class="me-2">
-                                                            <h5 class="fs-14 my-1">$3,680.00</h5>
-                                                            <span class="text-muted fs-12">Amount</span>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    <div class="avatar-lg">
-                                                        <img src="{% static 'assets/images/products/p-6.png' %}" alt="Product-1" class="img-fluid rounded-2">
-                                                    </div>
-                                                </td>
-                                                <td class="ps-0">
-                                                    <h5 class="fs-14 my-1"><a href="apps-ecommerce-product-details.html" class="link-reset">Marco Shoes</a></h5>
-                                                    <span class="text-muted fs-12">05 March 2024</span>
-                                                </td>
-                                                <td>
-                                                    <h5 class="fs-14 my-1">$28.49</h5>
-                                                    <span class="text-muted fs-12">Price</span>
-                                                </td>
-                                                <td>
-                                                    <h5 class="fs-14 my-1">69</h5>
-                                                    <span class="text-muted fs-12">Quantity</span>
-                                                </td>
-                                                <td>
-                                                    <div class="d-flex align-items-center justify-content-end">
-                                                        <div class="me-2">
-                                                            <h5 class="fs-14 my-1">$1,965.81</h5>
-                                                            <span class="text-muted fs-12">Amount</span>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </tr>
-
-                                        </tbody>
-                                    </table>
-                                </div> <!-- end table-responsive-->
-                            </div> <!-- end card-body-->
-
-                            <div class="card-footer border-0">
-                                <div class="align-items-center justify-content-between row text-center text-sm-start">
-                                    <div class="col-sm">
-                                        <div class="text-muted">
-                                            Showing <span class="fw-semibold">5</span> of <span class="fw-semibold">10</span> Results
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-auto mt-3 mt-sm-0">
-                                        <ul class="pagination pagination-boxed pagination-sm mb-0 justify-content-center">
-                                            <li class="page-item disabled">
-                                                <a href="#" class="page-link"><i class="ti ti-chevron-left"></i></a>
-                                            </li>
-                                            <li class="page-item active">
-                                                <a href="#" class="page-link">1</a>
-                                            </li>
-                                            <li class="page-item">
-                                                <a href="#" class="page-link">2</a>
-                                            </li>
-                                            <li class="page-item">
-                                                <a href="#" class="page-link"><i class="ti ti-chevron-right"></i></a>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div> <!-- -->
-                            </div>
-                        </div> <!-- end card-->
-                    </div> <!-- end col-->
-                </div> <!-- end row-->
-
-            </div> <!-- end col-->
-
-            <div class="col-auto info-sidebar">
                 <div class="card">
                     <div class="card-body">
-                        <div class="d-flex mb-3 justify-content-between align-items-center">
-                            <h4 class="header-title">Recent Orders:</h4>
-                            <div>
-                                <a href="javascript:void(0);" class="btn btn-sm btn-primary rounded-circle btn-icon"><i class="ti ti-plus"></i></a>
+                        <h5 class="text-muted fs-13 text-uppercase">Total Customers</h5>
+                        <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
+                            <div class="user-img fs-42 flex-shrink-0">
+                                <span class="avatar-title text-bg-primary rounded-circle fs-22">
+                                    <i class="ti ti-users"></i>
+                                </span>
                             </div>
+                            <h3 class="mb-0 fw-bold">{{ total_customers }}</h3>
                         </div>
-                        <div class="d-flex align-items-center gap-2 position-relative mb-2">
-                            <div class="avatar-md flex-shrink-0">
-                                <img src="{% static 'assets/images/products/p-6.png' %}" alt="product-pic" height="36">
-                            </div>
-                            <div>
-                                <h5 class="fs-14 my-1"><a href="apps-ecommerce-order-details.html" class="stretched-link link-reset">Marco Shoes</a></h5>
-                                <span class="text-muted fs-12">$29.99 x 1 = $29.99</span>
-                            </div>
-                            <div class="ms-auto">
-                                <span class="badge badge-soft-success px-2 py-1">Sold</span>
-                            </div>
-                        </div>
-
-                        <div class="d-flex align-items-center gap-2 position-relative mb-2">
-                            <div class="avatar-md flex-shrink-0">
-                                <img src="{% static 'assets/images/products/p-1.png' %}" alt="product-pic" height="36">
-                            </div>
-                            <div>
-                                <h5 class="fs-14 my-1"><a href="apps-ecommerce-order-details.html" class="stretched-link link-reset">High Waist Tshirt</a></h5>
-                                <span class="text-muted fs-12">$9.99 x 3 = $29.97</span>
-                            </div>
-                            <div class="ms-auto">
-                                <span class="badge badge-soft-success px-2 py-1">Sold</span>
-                            </div>
-                        </div>
-
-                        <div class="d-flex align-items-center gap-2 position-relative mb-2">
-                            <div class="avatar-md flex-shrink-0">
-                                <img src="{% static 'assets/images/products/p-3.png' %}" alt="product-pic" height="36">
-                            </div>
-                            <div>
-                                <h5 class="fs-14 my-1"><a href="apps-ecommerce-order-details.html" class="stretched-link link-reset">Comfirt Chair</a></h5>
-                                <span class="text-muted fs-12">$49.99 x 1 = $49.99</span>
-                            </div>
-                            <div class="ms-auto">
-                                <span class="badge badge-soft-danger px-2 py-1">Return</span>
-                            </div>
-                        </div>
-
-                        <div class="d-flex align-items-center gap-2 position-relative mb-2">
-                            <div class="avatar-md flex-shrink-0">
-                                <img src="{% static 'assets/images/products/p-4.png' %}" alt="product-pic" height="36">
-                            </div>
-                            <div>
-                                <h5 class="fs-14 my-1"><a href="apps-ecommerce-order-details.html" class="stretched-link link-reset">Smart Headphone</a></h5>
-                                <span class="text-muted fs-12">$39.99 x 1 = $39.99</span>
-                            </div>
-                            <div class="ms-auto">
-                                <span class="badge badge-soft-success px-2 py-1">Sold</span>
-                            </div>
-                        </div>
-
-                        <div class="d-flex align-items-center gap-2 position-relative">
-                            <div class="avatar-md flex-shrink-0">
-                                <img src="{% static 'assets/images/products/p-2.png' %}" alt="product-pic" height="36">
-                            </div>
-                            <div>
-                                <h5 class="fs-14 my-1"><a href="apps-ecommerce-order-details.html" class="stretched-link link-reset">Laptop Bag</a></h5>
-                                <span class="text-muted fs-12">$12.99 x 4 = $51.96</span>
-                            </div>
-                            <div class="ms-auto">
-                                <span class="badge badge-soft-success px-2 py-1">Sold</span>
-                            </div>
-                        </div>
-
-                        <div class="mt-3 text-center">
-                            <a href="#!" class="text-decoration-underline fw-semibold ms-auto link-offset-2 link-dark">View All</a>
-                        </div>
+                        <p class="mb-0 text-muted">
+                            <span class="text-success me-2">
+                                <i class="ti ti-caret-up-filled"></i> {{ new_customers_last_30 }}
+                            </span>
+                            <span class="text-nowrap">in last 30 days</span>
+                        </p>
                     </div>
-                    <div class="card-body p-0 border-top border-dashed">
-                        <h4 class="header-title px-3 mb-2 mt-3">Recent Activity:</h4>
-                        <div class="my-3 px-3" data-simplebar style="max-height: 370px;">
-                            <div class="timeline-alt py-0">
-                                <div class="timeline-item">
-                                    <i class="ti ti-basket bg-info-subtle text-info timeline-icon"></i>
-                                    <div class="timeline-item-info">
-                                        <a href="javascript:void(0);" class="link-reset fw-semibold mb-1 d-block">You sold an item</a>
-                                        <span class="mb-1">Paul Burgess just purchased “My - Admin Dashboard”!</span>
-                                        <p class="mb-0 pb-3">
-                                            <small class="text-muted">5 minutes ago</small>
-                                        </p>
-                                    </div>
-                                </div>
+                </div>
+            </div>
 
-                                <div class="timeline-item">
-                                    <i class="ti ti-rocket bg-primary-subtle text-primary timeline-icon"></i>
-                                    <div class="timeline-item-info">
-                                        <a href="javascript:void(0);" class="link-reset fw-semibold mb-1 d-block">Product on the Theme Market</a>
-                                        <span class="mb-1">Reviewer added
-                                            <span class="fw-medium">Admin Dashboard</span>
-                                        </span>
-                                        <p class="mb-0 pb-3">
-                                            <small class="text-muted">30 minutes ago</small>
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div class="timeline-item">
-                                    <i class="ti ti-message bg-info-subtle text-info timeline-icon"></i>
-                                    <div class="timeline-item-info">
-                                        <a href="javascript:void(0);" class="link-reset fw-semibold mb-1 d-block">Robert Delaney</a>
-                                        <span class="mb-1">Send you message
-                                            <span class="fw-medium">"Are you there?"</span>
-                                        </span>
-                                        <p class="mb-0 pb-3">
-                                            <small class="text-muted">2 hours ago</small>
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div class="timeline-item">
-                                    <i class="ti ti-photo bg-primary-subtle text-primary timeline-icon"></i>
-                                    <div class="timeline-item-info">
-                                        <a href="javascript:void(0);" class="link-reset fw-semibold mb-1 d-block">Audrey Tobey</a>
-                                        <span class="mb-1">Uploaded a photo
-                                            <span class="fw-medium">"Error.jpg"</span>
-                                        </span>
-                                        <p class="mb-0 pb-3">
-                                            <small class="text-muted">14 hours ago</small>
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div class="timeline-item">
-                                    <i class="ti ti-basket bg-info-subtle text-info timeline-icon"></i>
-                                    <div class="timeline-item-info">
-                                        <a href="javascript:void(0);" class="link-reset fw-semibold mb-1 d-block">You sold an item</a>
-                                        <span class="mb-1">Paul Burgess just purchased “My - Admin Dashboard”!</span>
-                                        <p class="mb-0 pb-3">
-                                            <small class="text-muted">16 hours ago</small>
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div class="timeline-item">
-                                    <i class="ti ti-rocket bg-primary-subtle text-primary timeline-icon"></i>
-                                    <div class="timeline-item-info">
-                                        <a href="javascript:void(0);" class="link-reset fw-semibold mb-1 d-block">Product on the Bootstrap Market</a>
-                                        <span class="mb-1">Reviewer added
-                                            <span class="fw-medium">Admin Dashboard</span>
-                                        </span>
-                                        <p class="mb-0 pb-3">
-                                            <small class="text-muted">22 hours ago</small>
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div class="timeline-item">
-                                    <i class="ti ti-message bg-info-subtle text-info timeline-icon"></i>
-                                    <div class="timeline-item-info">
-                                        <a href="javascript:void(0);" class="link-reset fw-semibold mb-1 d-block">Robert Delaney</a>
-                                        <span class="mb-1">Send you message
-                                            <span class="fw-medium">"Are you there?"</span>
-                                        </span>
-                                        <p class="mb-0 pb-2">
-                                            <small class="text-muted">2 days ago</small>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- end timeline -->
-                        </div> <!-- end slimscroll -->
-                    </div>
-
+            <div class="col">
+                <div class="card">
                     <div class="card-body">
-                        <div class="card mb-0 bg-warning bg-opacity-25">
-                            <div class="card-body" style="background-image: url({% static 'assets/images/png/arrows.svg' %}); background-size: contain; background-repeat: no-repeat; background-position: right bottom;">
-                                <h1><i class="ti ti-receipt-tax text-warning"></i></h1>
-                                <h4 class="text-warning">Estimated tax for this year</h4>
-                                <p class="text-warning text-opacity-75">We kindly encourage you to review your recent transactions</p>
-                                <a href="#!" class="btn btn-sm rounded-pill btn-info">Activate Now</a>
-                            </div> <!-- end card-body-->
-                        </div> <!-- end card-->
+                        <h5 class="text-muted fs-13 text-uppercase">Total Vehicles</h5>
+                        <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
+                            <div class="user-img fs-42 flex-shrink-0">
+                                <span class="avatar-title text-bg-info rounded-circle fs-22">
+                                    <i class="ti ti-car"></i>
+                                </span>
+                            </div>
+                            <h3 class="mb-0 fw-bold">{{ total_vehicles }}</h3>
+                        </div>
+                        <p class="mb-0 text-muted">
+                            <span class="text-success me-2">
+                                <i class="ti ti-caret-up-filled"></i> {{ new_vehicles_last_30 }}
+                            </span>
+                            <span class="text-nowrap">in last 30 days</span>
+                        </p>
                     </div>
-                </div> <!-- end card-->
-            </div> <!-- end col-->
-        </div> <!-- end row-->
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="text-muted fs-13 text-uppercase">Today's Appointments</h5>
+                        <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
+                            <div class="user-img fs-42 flex-shrink-0">
+                                <span class="avatar-title text-bg-warning rounded-circle fs-22">
+                                    <i class="ti ti-calendar-event"></i>
+                                </span>
+                            </div>
+                            <h3 class="mb-0 fw-bold">{{ todays_appointments }}</h3>
+                        </div>
+                        <p class="mb-0 text-muted">
+                            <span class="text-muted me-2">{{ pending_appointments }} pending</span>
+                            <span class="text-nowrap">· {{ total_appointments }} total</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="text-muted fs-13 text-uppercase">Active Service Jobs</h5>
+                        <div class="d-flex align-items-center justify-content-center gap-2 my-2 py-1">
+                            <div class="user-img fs-42 flex-shrink-0">
+                                <span class="avatar-title text-bg-success rounded-circle fs-22">
+                                    <i class="ti ti-clipboard-list"></i>
+                                </span>
+                            </div>
+                            <h3 class="mb-0 fw-bold">{{ open_jobs|add:in_progress_jobs }}</h3>
+                        </div>
+                        <p class="mb-0 text-muted">
+                            <span class="text-warning me-2">{{ open_jobs }} open</span>
+                            <span class="text-nowrap">· {{ in_progress_jobs }} in progress</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- CHARTS + STATUS -->
+        <!-- ============================================================ -->
+        <div class="row">
+            <!-- 7-day appointment trend -->
+            <div class="col-xxl-8">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex justify-content-between align-items-center">
+                        <h4 class="header-title mb-0">Appointments — Last 7 Days</h4>
+                        <a href="{% url 'branch:appointment_list' %}" class="btn btn-sm btn-soft-primary">
+                            View All <i class="ti ti-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div id="appointmentsChart" style="min-height: 280px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Status Breakdown -->
+            <div class="col-xxl-4">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed">
+                        <h4 class="header-title mb-0">Service Jobs Status</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="jobStatusChart" style="min-height: 200px;"></div>
+
+                        <div class="mt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted"><i class="ti ti-circle-filled fs-10 text-secondary me-1"></i> Open</span>
+                                <span class="fw-semibold">{{ job_status_breakdown.open }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted"><i class="ti ti-circle-filled fs-10 text-warning me-1"></i> In Progress</span>
+                                <span class="fw-semibold">{{ job_status_breakdown.in_progress }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted"><i class="ti ti-circle-filled fs-10 text-success me-1"></i> Completed</span>
+                                <span class="fw-semibold">{{ job_status_breakdown.completed }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="ti ti-circle-filled fs-10 text-danger me-1"></i> Cancelled</span>
+                                <span class="fw-semibold">{{ job_status_breakdown.cancelled }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- UPCOMING APPOINTMENTS + RECENT JOBS -->
+        <!-- ============================================================ -->
+        <div class="row">
+            <!-- Upcoming Appointments -->
+            <div class="col-xxl-6">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex justify-content-between align-items-center">
+                        <h4 class="header-title mb-0">Upcoming Appointments (Next 7 Days)</h4>
+                        <a href="{% url 'branch:appointment_list' %}" class="btn btn-sm btn-soft-primary">View All</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Vehicle</th>
+                                        <th>Customer</th>
+                                        <th>Adviser</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for a in upcoming_appointments %}
+                                        <tr>
+                                            <td>
+                                                <div class="fw-medium">{{ a.appointment_date|date:"d M" }}</div>
+                                                <div class="text-muted fs-12">{{ a.appointment_time|time:"h:i A" }}</div>
+                                            </td>
+                                            <td>
+                                                <div class="fw-medium fs-13">
+                                                    {{ a.vehicle_id.make }} {{ a.vehicle_id.model }}
+                                                </div>
+                                                <div class="text-muted fs-12">{{ a.vehicle_id.registration_number }}</div>
+                                            </td>
+                                            <td>
+                                                <a href="{% url 'branch:customer_detail' a.customer_id.id %}"
+                                                   class="text-reset fw-medium">{{ a.customer_id.name }}</a>
+                                            </td>
+                                            <td class="fs-13">{{ a.service_adviser.name|default:"—" }}</td>
+                                            <td>
+                                                {% if a.status == "Completed" %}
+                                                    <span class="badge bg-success-subtle text-success">Completed</span>
+                                                {% elif a.status == "Confirmed" %}
+                                                    <span class="badge bg-primary-subtle text-primary">Confirmed</span>
+                                                {% elif a.status == "In Progress" %}
+                                                    <span class="badge bg-warning-subtle text-warning">In Progress</span>
+                                                {% elif a.status == "Cancelled" %}
+                                                    <span class="badge bg-danger-subtle text-danger">Cancelled</span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary-subtle text-secondary">Pending</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">
+                                                <i class="ti ti-calendar-off fs-32 d-block mb-2"></i>
+                                                No upcoming appointments.
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Service Jobs -->
+            <div class="col-xxl-6">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex justify-content-between align-items-center">
+                        <h4 class="header-title mb-0">Recent Service Jobs</h4>
+                        <a href="{% url 'branch:service_job_list' %}" class="btn btn-sm btn-soft-primary">View All</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Job Card</th>
+                                        <th>Vehicle</th>
+                                        <th>Technician</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for j in recent_jobs %}
+                                        <tr>
+                                            <td>
+                                                <a href="{% url 'branch:service_job_detail' j.id %}"
+                                                   class="fw-medium text-reset">{{ j.job_card_number }}</a>
+                                                <div class="text-muted fs-12">{{ j.created_at|date:"d M Y" }}</div>
+                                            </td>
+                                            <td>
+                                                <div class="fw-medium fs-13">
+                                                    {{ j.appointment_id.vehicle_id.make }} {{ j.appointment_id.vehicle_id.model }}
+                                                </div>
+                                                <div class="text-muted fs-12">{{ j.appointment_id.vehicle_id.registration_number }}</div>
+                                            </td>
+                                            <td class="fs-13">{{ j.technitian_id.name|default:"—" }}</td>
+                                            <td>
+                                                {% if j.status == 3 %}
+                                                    <span class="badge bg-success-subtle text-success">Completed</span>
+                                                {% elif j.status == 4 %}
+                                                    <span class="badge bg-danger-subtle text-danger">Cancelled</span>
+                                                {% elif j.status == 2 %}
+                                                    <span class="badge bg-warning-subtle text-warning">In Progress</span>
+                                                {% else %}
+                                                    <span class="badge bg-secondary-subtle text-secondary">Open</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="4" class="text-center text-muted py-4">
+                                                <i class="ti ti-clipboard-off fs-32 d-block mb-2"></i>
+                                                No service jobs yet.
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xxl-6">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex justify-content-between align-items-center">
+                        <h4 class="header-title mb-0">Top Branches</h4>
+                        <a href="{% url 'dealership:branches' %}" class="btn btn-sm btn-soft-primary">Manage</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Branch</th>
+                                        <th class="text-center">Customers</th>
+                                        <th class="text-center">Vehicles</th>
+                                        <th class="text-center">Staff</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for b in top_branches %}
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <span class="avatar-title bg-primary-subtle text-primary rounded-circle"
+                                                          style="width:36px;height:36px;">
+                                                        <i class="ti ti-building"></i>
+                                                    </span>
+                                                    <div>
+                                                        <div class="fw-semibold">{{ b.name }}</div>
+                                                        <div class="text-muted fs-12">{{ b.branch_code }}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-center fw-semibold">{{ b.customer_count }}</td>
+                                            <td class="text-center fw-semibold">{{ b.vehicle_count }}</td>
+                                            <td class="text-center fw-semibold">{{ b.employee_count }}</td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="4" class="text-center text-muted py-4">
+                                                No branches yet.
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xxl-6">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex justify-content-between align-items-center">
+                        <h4 class="header-title mb-0">Top Service Advisers</h4>
+                        <a href="{% url 'branch:employee_list' %}" class="btn btn-sm btn-soft-primary">Manage</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Adviser</th>
+                                        <th>Designation</th>
+                                        <th class="text-center">Appointments</th>
+                                        <th class="text-center">Jobs</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for e in top_advisers %}
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <span class="avatar-title bg-success-subtle text-success rounded-circle fw-bold"
+                                                          style="width:36px;height:36px;">
+                                                        {{ e.name|slice:":1"|upper }}
+                                                    </span>
+                                                    <div>
+                                                        <div class="fw-semibold">{{ e.name }}</div>
+                                                        <div class="text-muted fs-12">{{ e.email }}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="fs-13">{{ e.designation|default:"—" }}</td>
+                                            <td class="text-center fw-semibold">{{ e.appointment_count }}</td>
+                                            <td class="text-center fw-semibold">{{ e.job_count }}</td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="4" class="text-center text-muted py-4">
+                                                No employees yet.
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- EXPIRING INSURANCE + RECENT CUSTOMERS -->
+        <!-- ============================================================ -->
+        <div class="row">
+            <div class="col-xxl-6">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex justify-content-between align-items-center">
+                        <h4 class="header-title mb-0">
+                            <i class="ti ti-shield-exclamation text-warning me-1"></i>
+                            Insurance Expiring Soon
+                        </h4>
+                        <span class="badge bg-warning-subtle text-warning">Next 30 days</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Vehicle</th>
+                                        <th>Provider</th>
+                                        <th>Expiry</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for ins in expiring_insurance %}
+                                        <tr>
+                                            <td>
+                                                <div class="fw-medium fs-13">
+                                                    {{ ins.vehicle_id.make }} {{ ins.vehicle_id.model }}
+                                                </div>
+                                                <div class="text-muted fs-12">{{ ins.vehicle_id.registration_number }}</div>
+                                            </td>
+                                            <td class="fs-13">{{ ins.provider_name }}</td>
+                                            <td>
+                                                <span class="text-danger fw-medium">
+                                                    {{ ins.policy_end_date|date:"d M Y" }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted py-4">
+                                                <i class="ti ti-shield-check fs-32 d-block mb-2 text-success"></i>
+                                                No insurance expiring in the next 30 days.
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xxl-6">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex justify-content-between align-items-center">
+                        <h4 class="header-title mb-0">Recent Customers</h4>
+                        <a href="{% url 'branch:customer' %}" class="btn btn-sm btn-soft-primary">View All</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Contact</th>
+                                        <th>Type</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for c in recent_customers %}
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <span class="avatar-title bg-primary-subtle text-primary rounded-circle fw-bold"
+                                                          style="width:36px;height:36px;">
+                                                        {{ c.name|slice:":1"|upper }}
+                                                    </span>
+                                                    <div>
+                                                        <a href="{% url 'branch:customer_detail' c.id %}"
+                                                           class="fw-semibold text-reset">{{ c.name }}</a>
+                                                        <div class="text-muted fs-12">{{ c.company_name|default:"—" }}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="fs-13">{{ c.phone_primary }}</div>
+                                                <div class="text-muted fs-12">{{ c.email|truncatechars:22 }}</div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info-subtle text-info">{{ c.customer_type }}</span>
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted py-4">
+                                                No customers yet.
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- VEHICLE FUEL BREAKDOWN -->
+        <!-- ============================================================ -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed d-flex justify-content-between align-items-center">
+                        <h4 class="header-title mb-0">Vehicles by Fuel Type</h4>
+                        <a href="{% url 'branch:vehicle_list' %}" class="btn btn-sm btn-soft-primary">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            {% for item in vehicle_by_fuel %}
+                                <div class="col-md-3 col-6">
+                                    <div class="border rounded p-3 text-center">
+                                        <i class="ti ti-gas-station fs-32 text-primary mb-2 d-block"></i>
+                                        <h3 class="mb-1 fw-bold">{{ item.count }}</h3>
+                                        <div class="text-muted fs-13">{{ item.fuel_type|default:"Unknown" }}</div>
+                                    </div>
+                                </div>
+                            {% empty %}
+                                <div class="col-12 text-center text-muted py-4">
+                                    <i class="ti ti-car-off fs-32 d-block mb-2"></i>
+                                    No vehicle data available.
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
     </div> <!-- container -->
 
-    <!-- Footer Start -->
+    <!-- Footer -->
     <footer class="footer">
         <div class="page-container">
             <div class="row">
                 <div class="col-md-6 text-center text-md-start">
-                    <script>document.write(new Date().getFullYear())</script> © Boron - By <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+                    <script>document.write(new Date().getFullYear())</script> © Boron - By
+                    <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
                 </div>
                 <div class="col-md-6">
                     <div class="text-md-end footer-links d-none d-md-block">
@@ -779,7 +562,95 @@
             </div>
         </div>
     </footer>
-    <!-- end Footer -->
 
 </div>
+
+<!-- ============================================================ -->
+<!-- CHARTS (ApexCharts) -->
+<!-- ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.45.1/dist/apexcharts.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // -------- 7-day Appointment Trend --------
+    var apptChartEl = document.getElementById("appointmentsChart");
+    if (apptChartEl) {
+        var apptOptions = {
+            chart: {
+                type: "area",
+                height: 280,
+                toolbar: { show: false },
+                fontFamily: "inherit",
+            },
+            series: [{
+                name: "Appointments",
+                data: {{ daily_appointments|safe }},
+            }],
+            xaxis: {
+                categories: {{ daily_labels|safe }},
+            },
+            colors: ["#604ae3"],
+            stroke: { curve: "smooth", width: 3 },
+            fill: {
+                type: "gradient",
+                gradient: {
+                    shadeIntensity: 1,
+                    opacityFrom: 0.45,
+                    opacityTo: 0.05,
+                    stops: [20, 100],
+                },
+            },
+            dataLabels: { enabled: false },
+            grid: { borderColor: "#f1f1f1", strokeDashArray: 4 },
+            markers: { size: 4, strokeWidth: 2 },
+            tooltip: { theme: "light" },
+        };
+        new ApexCharts(apptChartEl, apptOptions).render();
+    }
+
+    // -------- Service Job Status Donut --------
+    var jobStatusEl = document.getElementById("jobStatusChart");
+    if (jobStatusEl) {
+        var jobStatusOptions = {
+            chart: {
+                type: "donut",
+                height: 200,
+                fontFamily: "inherit",
+            },
+            series: [
+                {{ job_status_breakdown.open }},
+                {{ job_status_breakdown.in_progress }},
+                {{ job_status_breakdown.completed }},
+                {{ job_status_breakdown.cancelled }},
+            ],
+            labels: ["Open", "In Progress", "Completed", "Cancelled"],
+            colors: ["#6c757d", "#ffc107", "#28a745", "#dc3545"],
+            legend: { show: false },
+            dataLabels: { enabled: true, style: { fontSize: "11px" } },
+            plotOptions: {
+                pie: {
+                    donut: {
+                        size: "65%",
+                        labels: {
+                            show: true,
+                            total: {
+                                show: true,
+                                label: "Total",
+                                fontSize: "12px",
+                                color: "#6c757d",
+                                formatter: function (w) {
+                                    return w.globals.seriesTotals.reduce(function (a, b) { return a + b; }, 0);
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+            tooltip: { theme: "light" },
+        };
+        new ApexCharts(jobStatusEl, jobStatusOptions).render();
+    }
+});
+</script>
+
 {% endblock %}

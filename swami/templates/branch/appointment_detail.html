@@ -1,0 +1,244 @@
+{% extends "branch/layout.html" %}
+{% block content %}
+
+<div class="page-content">
+    <div class="page-container">
+
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">Appointment Details</h4>
+            </div>
+            <div class="text-end">
+                <ol class="breadcrumb m-0 py-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Boron</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'branch:appointment_list' %}">Appointments</a></li>
+                    <li class="breadcrumb-item active">#{{ appointment.id }}</li>
+                </ol>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row">
+            <!-- LEFT: Summary Card -->
+            <div class="col-xl-4 col-lg-5">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div class="avatar-xl mx-auto mb-3">
+                            <span class="avatar-title bg-primary-subtle text-primary rounded-circle">
+                                <i class="ti ti-calendar-event fs-40"></i>
+                            </span>
+                        </div>
+
+                        <h4 class="mb-1">Appointment #{{ appointment.id }}</h4>
+                        <p class="text-muted mb-2">
+                            <i class="ti ti-calendar me-1"></i>{{ appointment.appointment_date|date:"d M Y" }}
+                            &nbsp;·&nbsp;
+                            <i class="ti ti-clock me-1"></i>{{ appointment.appointment_time|time:"h:i A" }}
+                        </p>
+
+                        <div class="mb-3">
+                            {% if appointment.status == "Completed" %}
+                                <span class="badge bg-success-subtle text-success fs-12">
+                                    <i class="ti ti-circle-check me-1"></i>{{ appointment.status }}
+                                </span>
+                            {% elif appointment.status == "Cancelled" %}
+                                <span class="badge bg-danger-subtle text-danger fs-12">
+                                    <i class="ti ti-circle-x me-1"></i>{{ appointment.status }}
+                                </span>
+                            {% elif appointment.status == "In Progress" %}
+                                <span class="badge bg-warning-subtle text-warning fs-12">
+                                    <i class="ti ti-loader me-1"></i>{{ appointment.status }}
+                                </span>
+                            {% elif appointment.status == "Confirmed" %}
+                                <span class="badge bg-primary-subtle text-primary fs-12">
+                                    <i class="ti ti-check me-1"></i>{{ appointment.status }}
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary-subtle text-secondary fs-12">
+                                    <i class="ti ti-clock me-1"></i>{{ appointment.status }}
+                                </span>
+                            {% endif %}
+                            <span class="badge bg-info-subtle text-info fs-12 ms-1">{{ appointment.service_type }}</span>
+                        </div>
+
+                        <div class="d-flex justify-content-center gap-2">
+                            <a href="{% url 'branch:appointment_edit' appointment.id %}" class="btn btn-primary btn-sm">
+                                <i class="ti ti-pencil me-1"></i>Edit
+                            </a>
+                            <a href="{% url 'branch:appointment_list' %}" class="btn btn-light btn-sm">
+                                <i class="ti ti-arrow-left me-1"></i>Back
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card-body border-top border-dashed">
+                        <h5 class="fs-15 fw-bold mb-3">Service Adviser</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-3 d-flex">
+                                <i class="ti ti-user-check text-primary fs-18 me-2"></i>
+                                <div>
+                                    <div class="text-muted fs-12">Name</div>
+                                    <div class="fw-medium">{{ appointment.service_adviser.name }}</div>
+                                </div>
+                            </li>
+                            <li class="mb-3 d-flex">
+                                <i class="ti ti-briefcase text-primary fs-18 me-2"></i>
+                                <div>
+                                    <div class="text-muted fs-12">Designation</div>
+                                    <div class="fw-medium">{{ appointment.service_adviser.designation }}</div>
+                                </div>
+                            </li>
+                            <li class="d-flex">
+                                <i class="ti ti-phone text-primary fs-18 me-2"></i>
+                                <div>
+                                    <div class="text-muted fs-12">Phone</div>
+                                    <div class="fw-medium">{{ appointment.service_adviser.phone_primary }}</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card-body border-top border-dashed bg-light bg-opacity-25">
+                        <div class="d-flex justify-content-between fs-13">
+                            <span class="text-muted"><i class="ti ti-clock me-1"></i>Created:</span>
+                            <span class="fw-medium">{{ appointment.created_at|date:"d M Y" }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between fs-13 mt-1">
+                            <span class="text-muted"><i class="ti ti-refresh me-1"></i>Updated:</span>
+                            <span class="fw-medium">{{ appointment.updates_at|date:"d M Y" }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Details -->
+            <div class="col-xl-8 col-lg-7">
+                <div class="card">
+                    <div class="card-header border-bottom border-dashed">
+                        <h4 class="header-title mb-0">Appointment Information</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <!-- Customer -->
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        <i class="ti ti-user me-1"></i>Customer
+                                    </div>
+                                    <a href="{% url 'branch:customer_detail' appointment.customer_id.id %}"
+                                       class="fw-semibold fs-15 text-reset">
+                                        {{ appointment.customer_id.name }}
+                                    </a>
+                                    <div class="text-muted fs-12 mt-1">
+                                        {{ appointment.customer_id.phone_primary }} · {{ appointment.customer_id.email }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Vehicle -->
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        <i class="ti ti-car me-1"></i>Vehicle
+                                    </div>
+                                    <a href="{% url 'branch:vehicle_detail' appointment.vehicle_id.id %}"
+                                       class="fw-semibold fs-15 text-reset">
+                                        {{ appointment.vehicle_id.make }} {{ appointment.vehicle_id.model }}
+                                    </a>
+                                    <div class="text-muted fs-12 mt-1">
+                                        {{ appointment.vehicle_id.registration_number }} · VIN {{ appointment.vehicle_id.vin_number }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Branch -->
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        <i class="ti ti-building me-1"></i>Branch
+                                    </div>
+                                    <div class="fw-semibold fs-15">{{ appointment.branch_id.name }}</div>
+                                </div>
+                            </div>
+
+                            <!-- Service Type -->
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        <i class="ti ti-tool me-1"></i>Service Type
+                                    </div>
+                                    <div class="fw-semibold fs-15">{{ appointment.service_type }}</div>
+                                </div>
+                            </div>
+
+                            <!-- Date & Time -->
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        <i class="ti ti-calendar me-1"></i>Appointment Date
+                                    </div>
+                                    <div class="fw-semibold fs-15">{{ appointment.appointment_date|date:"d M Y" }}</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        <i class="ti ti-clock me-1"></i>Appointment Time
+                                    </div>
+                                    <div class="fw-semibold fs-15">{{ appointment.appointment_time|time:"h:i A" }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Complaint -->
+                        <div class="mt-3">
+                            <div class="border rounded p-3">
+                                <div class="text-muted fs-12 mb-1">
+                                    <i class="ti ti-message-2 me-1"></i>Customer Complaint / Notes
+                                </div>
+                                <div class="fs-14">
+                                    {% if appointment.customer_complaint %}
+                                        {{ appointment.customer_complaint|linebreaksbr }}
+                                    {% else %}
+                                        <span class="text-muted">No notes provided.</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="page-container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <script>document.write(new Date().getFullYear())</script> © Boron - By
+                    <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-md-end footer-links d-none d-md-block">
+                        <a href="javascript: void(0);">About</a>
+                        <a href="javascript: void(0);">Support</a>
+                        <a href="javascript: void(0);">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+{% endblock %}

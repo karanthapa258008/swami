@@ -1,0 +1,200 @@
+{% extends "branch/layout.html" %}
+{% block content %}
+<style>
+.invoice-brand-logo{max-height:58px;max-width:190px;object-fit:contain}
+.invoice-label{color:#7b8190;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.invoice-value{font-size:13px;color:#313a46}
+.invoice-section-title{font-size:13px;font-weight:700;margin-bottom:12px}
+.invoice-table th{background:#f5f7fa;color:#5b626d;font-size:11px;text-transform:uppercase}
+.invoice-table td{font-size:12px;vertical-align:middle}
+.invoice-total-table{max-width:390px;margin-left:auto}
+.invoice-grand-total{font-size:17px;font-weight:800}
+.invoice-note{background:#f6f8fb;border-radius:8px;padding:14px;font-size:12px}
+.vehicle-grid .detail-cell{border:1px solid #e9edf2;border-radius:7px;padding:10px 12px;height:100%}
+.signature-line{border-top:1px solid #aeb5bf;width:190px;padding-top:8px;margin-top:54px}
+@media print{
+@page{size:A4;margin:12mm}
+body{background:#fff!important}
+.page-content{padding:0!important;margin:0!important}
+.page-container{max-width:100%!important;padding:0!important}
+.invoice-card{border:0!important;box-shadow:none!important}
+.invoice-card .card-body{padding:12px!important}
+.d-print-none,.app-topbar,.sidenav-menu,.footer,.page-title-head{display:none!important}
+.invoice-table tr{page-break-inside:avoid}
+.invoice-note{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+
+<div class="page-content">
+<div class="page-container">
+    <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2 d-print-none">
+        <div class="flex-grow-1">
+            <h4 class="fs-18 text-uppercase fw-bold mb-0">Service Invoice</h4>
+            <p class="text-muted mb-0 fs-12">Invoice for job {{ job.job_card_number }}</p>
+        </div>
+        <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+                <li class="breadcrumb-item">Boron</li>
+                <li class="breadcrumb-item"><a href="{% url 'branch:service_job_list' %}">Service Jobs</a></li>
+                <li class="breadcrumb-item active">Invoice</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="row"><div class="col-12">
+    <div class="card invoice-card"><div class="card-body p-4">
+
+        <!-- DEALERSHIP / INVOICE HEADER -->
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+            <div>
+                {% if dealership.logo %}
+                    <img src="{{ dealership.logo.url }}" alt="{{ dealership.name }}" class="invoice-brand-logo mb-2">
+                {% else %}
+                    <h3 class="fw-bold text-primary mb-2">{{ dealership.name|default:branch.name }}</h3>
+                {% endif %}
+                <div class="fw-bold fs-15">{{ dealership.legal_name|default:dealership.name|default:branch.name }}</div>
+                <div class="text-muted fs-12 mt-1">
+                    {{ branch.address|default:dealership.address }}<br>
+                    {{ branch.city|default:dealership.city }}, {{ branch.state|default:dealership.state }} - {{ branch.pincode|default:dealership.pincode }}
+                </div>
+                <div class="text-muted fs-12 mt-1">
+                    Phone: {{ branch.phone|default:dealership.phone }}
+                    {% if branch.email or dealership.email %} · Email: {{ branch.email|default:dealership.email }}{% endif %}
+                </div>
+                {% if dealership.gst_number %}<div class="text-muted fs-12">GSTIN: {{ dealership.gst_number }}</div>{% endif %}
+                {% if branch.branch_code %}<div class="text-muted fs-12">Branch Code: {{ branch.branch_code }}</div>{% endif %}
+            </div>
+            <div class="text-end ms-auto">
+                <span class="badge bg-primary-subtle text-primary px-2 py-1 mb-2">SERVICE INVOICE</span>
+                <h2 class="fw-bolder fs-22 mb-1">#{{ job.job_card_number }}</h2>
+                <div class="text-muted fs-12">Invoice Date: {{ job.created_at|date:"d M Y" }}</div>
+                <div class="text-muted fs-12">Appointment: {{ job.appointment_id.appointment_date|date:"d M Y" }}</div>
+                <div class="mt-2">
+                    {% if job.status == 3 %}<span class="badge bg-success-subtle text-success">Job Completed</span>
+                    {% elif job.status == 4 %}<span class="badge bg-danger-subtle text-danger">Job Cancelled</span>
+                    {% elif job.status == 2 %}<span class="badge bg-warning-subtle text-warning">In Progress</span>
+                    {% else %}<span class="badge bg-secondary-subtle text-secondary">Open</span>{% endif %}
+                </div>
+            </div>
+        </div>
+        <hr class="border-dashed">
+
+        <!-- BILL TO / BRANCH -->
+        <div class="row g-4 mt-1 mb-4">
+            <div class="col-md-6">
+                <div class="invoice-label mb-2">Bill To</div>
+                <h5 class="fw-bold mb-1">{{ job.appointment_id.customer_id.name }}</h5>
+                <div class="invoice-value">
+                    {% if job.appointment_id.customer_id.phone_primary %}<div>Phone: {{ job.appointment_id.customer_id.phone_primary }}</div>{% endif %}
+                    {% if job.appointment_id.customer_id.phone_secondary %}<div>Alternate: {{ job.appointment_id.customer_id.phone_secondary }}</div>{% endif %}
+                    {% if job.appointment_id.customer_id.email %}<div>Email: {{ job.appointment_id.customer_id.email }}</div>{% endif %}
+                    {% if job.appointment_id.customer_id.company_name %}<div>Company: {{ job.appointment_id.customer_id.company_name }}</div>{% endif %}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="invoice-label mb-2">Service Centre</div>
+                <h5 class="fw-bold mb-1">{{ branch.name }}</h5>
+                <div class="invoice-value">{{ branch.address }}<br>{{ branch.city }}, {{ branch.state }} - {{ branch.pincode }}<br>Phone: {{ branch.phone }}</div>
+            </div>
+        </div>
+
+        <!-- VEHICLE INFORMATION -->
+        <div class="mb-4">
+            <h5 class="invoice-section-title"><i class="ti ti-car me-1 text-primary"></i> Vehicle Information</h5>
+            <div class="row g-2 vehicle-grid">
+                <div class="col-md-3 col-6"><div class="detail-cell"><div class="invoice-label">Registration No.</div><div class="fw-semibold">{{ job.appointment_id.vehicle_id.registration_number }}</div></div></div>
+                <div class="col-md-3 col-6"><div class="detail-cell"><div class="invoice-label">Make & Model</div><div class="fw-semibold">{{ job.appointment_id.vehicle_id.make }} {{ job.appointment_id.vehicle_id.model }}</div></div></div>
+                <div class="col-md-3 col-6"><div class="detail-cell"><div class="invoice-label">Variant / Year</div><div class="fw-semibold">{{ job.appointment_id.vehicle_id.variant|default:"—" }} / {{ job.appointment_id.vehicle_id.manufacturing_year|default:"—" }}</div></div></div>
+                <div class="col-md-3 col-6"><div class="detail-cell"><div class="invoice-label">Fuel / Transmission</div><div class="fw-semibold">{{ job.appointment_id.vehicle_id.fuel_type|default:"—" }} / {{ job.appointment_id.vehicle_id.transmission_type|default:"—" }}</div></div></div>
+                <div class="col-md-3 col-6"><div class="detail-cell"><div class="invoice-label">VIN</div><div class="fw-semibold text-break">{{ job.appointment_id.vehicle_id.vin_number|default:"—" }}</div></div></div>
+                <div class="col-md-3 col-6"><div class="detail-cell"><div class="invoice-label">Chassis No.</div><div class="fw-semibold text-break">{{ job.appointment_id.vehicle_id.chassis_number|default:"—" }}</div></div></div>
+                <div class="col-md-3 col-6"><div class="detail-cell"><div class="invoice-label">Engine No.</div><div class="fw-semibold text-break">{{ job.appointment_id.vehicle_id.engine_number|default:"—" }}</div></div></div>
+                <div class="col-md-3 col-6"><div class="detail-cell"><div class="invoice-label">Colour</div><div class="fw-semibold">{{ job.appointment_id.vehicle_id.color|default:"—" }}</div></div></div>
+            </div>
+        </div>
+
+        <!-- JOB / ODOMETER DETAILS -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3 col-6"><div class="invoice-label">Service Type</div><div class="invoice-value fw-semibold">{{ job.appointment_id.service_type|default:"—" }}</div></div>
+            <div class="col-md-3 col-6"><div class="invoice-label">Opening KM</div><div class="invoice-value fw-semibold">{{ job.opening_km|default:"—" }}</div></div>
+            <div class="col-md-3 col-6"><div class="invoice-label">Closing KM</div><div class="invoice-value fw-semibold">{{ job.closing_km|default:"—" }}</div></div>
+            <div class="col-md-3 col-6"><div class="invoice-label">Fuel Level</div><div class="invoice-value fw-semibold">{{ job.fuel_level|default:"—" }}</div></div>
+        </div>
+        {% if job.appointment_id.customer_complaint %}
+        <div class="mb-4">
+            <div class="invoice-label mb-1">Customer Complaint / Reported Concern</div>
+            <div class="invoice-value">{{ job.appointment_id.customer_complaint|linebreaksbr }}</div>
+        </div>
+        {% endif %}
+
+        <!-- ITEMIZED PARTS -->
+        <h5 class="invoice-section-title"><i class="ti ti-receipt me-1 text-primary"></i> Parts & Consumables</h5>
+        <div class="table-responsive">
+            <table class="table invoice-table table-bordered align-middle mb-0">
+                <thead><tr>
+                    <th style="width:42px">#</th><th class="text-start">Description</th>
+                    <th class="text-end">Qty</th><th class="text-end">Unit Price</th>
+                    <th class="text-end">GST</th><th class="text-end">Taxable Amount</th>
+                    <th class="text-end">GST Amount</th><th class="text-end">Line Total</th>
+                </tr></thead>
+                <tbody>
+                {% for row in invoice_items %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td class="text-start">
+                            <div class="fw-semibold">{{ row.item.item.name }}</div>
+                            <div class="text-muted fs-11">{{ row.item.item.description|default:"Spare part / consumable" }}</div>
+                        </td>
+                        <td class="text-end">{{ row.item.qty|floatformat:2 }} {{ row.item.item.unit }}</td>
+                        <td class="text-end">₹{{ row.item.price|floatformat:2 }}</td>
+                        <td class="text-end">{{ row.gst_percentage }}%</td>
+                        <td class="text-end">₹{{ row.taxable_amount|floatformat:2 }}</td>
+                        <td class="text-end">₹{{ row.gst_amount|floatformat:2 }}</td>
+                        <td class="text-end fw-semibold">₹{{ row.line_total|floatformat:2 }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="8" class="text-center text-muted py-4">No parts or consumables recorded for this job.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TOTALS -->
+        <div class="row mt-3">
+            <div class="col-lg-6">
+                <div class="invoice-note mt-2">
+                    <div class="fw-bold mb-1">Service Notes</div>
+                    <div class="text-muted">This invoice reflects the parts and consumables recorded against this service job.</div>
+                    <div class="mt-2"><span class="fw-semibold">Technician:</span> {{ job.technitian_id.name }}</div>
+                    <div><span class="fw-semibold">Service Advisor:</span> {{ job.appointment_id.service_adviser.name }}</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <table class="table table-sm invoice-total-table"><tbody>
+                    <tr><td class="fw-semibold">Taxable Subtotal</td><td class="text-end">₹{{ subtotal|floatformat:2 }}</td></tr>
+                    <tr><td class="fw-semibold">Total GST</td><td class="text-end">₹{{ gst_total|floatformat:2 }}</td></tr>
+                    <tr class="border-top border-top-dashed"><td class="invoice-grand-total">Grand Total</td><td class="invoice-grand-total text-end text-primary">₹{{ grand_total|floatformat:2 }}</td></tr>
+                </tbody></table>
+                <div class="text-end text-muted fs-11">Amounts in Indian Rupees (INR)</div>
+            </div>
+        </div>
+
+        <hr class="border-dashed my-4">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-4">
+            <div class="text-muted fs-12">
+                <div class="fw-bold text-dark mb-1">Thank you for choosing {{ dealership.name|default:branch.name }}.</div>
+                For any clarification regarding this service invoice, please contact the service centre.
+            </div>
+            <div class="text-center"><div class="signature-line"><div class="fw-semibold fs-12">Authorised Signatory</div><div class="text-muted fs-11">{{ branch.name }}</div></div></div>
+        </div>
+    </div></div>
+
+    <div class="d-print-none mb-5">
+        <div class="d-flex justify-content-center gap-2">
+            <button type="button" class="btn btn-primary" onclick="window.print()"><i class="ti ti-printer me-1"></i> Print Invoice</button>
+            <a href="{% url 'branch:service_job_detail' job.id %}" class="btn btn-light"><i class="ti ti-arrow-left me-1"></i> Back to Job</a>
+        </div>
+    </div>
+    </div></div>
+</div>
+{% endblock %}

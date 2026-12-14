@@ -1,0 +1,275 @@
+
+{% extends "branch/layout.html" %}
+
+{% block content %}
+
+<div class="page-content">
+    <div class="page-container">
+
+        <!-- Page Header -->
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">New Stock Item</h4>
+            </div>
+
+            <div class="text-end">
+                <ol class="breadcrumb m-0 py-0">
+                    <li class="breadcrumb-item">
+                        <a href="javascript: void(0);">Boron</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="">Stock Items</a>
+                    </li>
+                    <li class="breadcrumb-item active">New Item</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+
+                    <div class="card-header border-bottom border-dashed">
+                        <h4 class="header-title mb-0">Stock Item Information</h4>
+                    </div>
+
+                    <div class="card-body">
+
+                        <p class="text-muted">
+                            Fill in the details below to add a new stock item.
+                            Fields marked with <span class="text-danger">*</span> are required.
+                        </p>
+
+                        <form method="post" action="">
+                            {% csrf_token %}
+
+                            <div class="row">
+
+                                <!-- LEFT SECTION -->
+                                <div class="col-lg-6">
+
+                                    <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">
+                                        Basic Information
+                                    </h5>
+
+                                    <!-- Item Name -->
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">
+                                            Item Name <span class="text-danger">*</span>
+                                        </label>
+
+                                        <input type="text"
+                                               id="name"
+                                               name="name"
+                                               class="form-control"
+                                               placeholder="e.g. Engine Oil, Air Filter"
+                                               maxlength="255"
+                                               required>
+                                    </div>
+
+                                    <!-- Unit -->
+                                    <div class="mb-3">
+                                        <label for="unit" class="form-label">
+                                            Unit <span class="text-danger">*</span>
+                                        </label>
+
+                                        <input type="text"
+                                               id="unit"
+                                               name="unit"
+                                               class="form-control"
+                                               placeholder="e.g. Piece, Litre, Kg, Box"
+                                               maxlength="255"
+                                               required>
+                                        <small class="text-muted">
+                                            Specify the measurement unit of this item.
+                                        </small>
+                                    </div>
+
+                                    <!-- Description -->
+                                    <div class="mb-3">
+                                        <label for="description" class="form-label">
+                                            Description
+                                        </label>
+
+                                        <textarea id="description"
+                                                  name="description"
+                                                  class="form-control"
+                                                  rows="4"
+                                                  placeholder="Enter item description..."></textarea>
+                                    </div>
+
+                                </div>
+
+                                <!-- RIGHT SECTION -->
+                                <div class="col-lg-6">
+
+                                    <h5 class="mb-3 fs-15 fw-bold border-bottom pb-2">
+                                        Pricing & Tax Information
+                                    </h5>
+
+                                    <div class="row">
+
+                                        <!-- Price -->
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="price" class="form-label">
+                                                    Price (₹) <span class="text-danger">*</span>
+                                                </label>
+
+                                                <input type="number"
+                                                       id="price"
+                                                       name="price"
+                                                       class="form-control"
+                                                       placeholder="e.g. 500.00"
+                                                       min="0"
+                                                       step="0.01"
+                                                       required>
+                                            </div>
+                                        </div>
+
+                                        <!-- GST -->
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="gstpercentage" class="form-label">
+                                                    GST (%) <span class="text-danger">*</span>
+                                                </label>
+
+                                                <input type="number"
+                                                       id="gstpercentage"
+                                                       name="gstpercentage"
+                                                       class="form-control"
+                                                       placeholder="e.g. 18"
+                                                       min="0"
+                                                       max="100"
+                                                       step="1"
+                                                       required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="mb-3">
+                                                <label for="gstpercentage" class="form-label">
+                                                    Item Type <span class="text-danger">*</span>
+                                                </label>
+                                                <select name="item_type" id="item_type" class="form-control" required>
+                                                    <option value="">Select Item Type</option>
+                                                    <option value="goods">Goods</option>
+                                                    <option value="service">Service</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Price Preview -->
+                                    <div class="bg-light rounded p-3 mt-2">
+                                        <h6 class="fw-bold mb-2">Price Preview</h6>
+
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">Base Price</span>
+                                            <span id="basePrice">₹0.00</span>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">GST Amount</span>
+                                            <span id="gstAmount">₹0.00</span>
+                                        </div>
+
+                                        <hr>
+
+                                        <div class="d-flex justify-content-between">
+                                            <strong>Total Price</strong>
+                                            <strong class="text-primary" id="totalPrice">
+                                                ₹0.00
+                                            </strong>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- ACTION BUTTONS -->
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+
+                                <a href=""
+                                   class="btn btn-light">
+                                    <i class="ti ti-x me-1"></i> Cancel
+                                </a>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="ti ti-check me-1"></i> Save Stock Item
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="page-container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <script>document.write(new Date().getFullYear())</script>
+                    © Boron - By
+                    <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">
+                        Coderthemes
+                    </span>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-md-end footer-links d-none d-md-block">
+                        <a href="javascript: void(0);">About</a>
+                        <a href="javascript: void(0);">Support</a>
+                        <a href="javascript: void(0);">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<!-- GST Calculation -->
+<script>
+    const priceInput = document.getElementById('price');
+    const gstInput = document.getElementById('gstpercentage');
+
+    function calculatePrice() {
+        const price = parseFloat(priceInput.value) || 0;
+        const gst = parseFloat(gstInput.value) || 0;
+
+        const gstAmount = price * gst / 100;
+        const total = price + gstAmount;
+
+        document.getElementById('basePrice').textContent =
+            '₹' + price.toFixed(2);
+
+        document.getElementById('gstAmount').textContent =
+            '₹' + gstAmount.toFixed(2);
+
+        document.getElementById('totalPrice').textContent =
+            '₹' + total.toFixed(2);
+    }
+
+    priceInput.addEventListener('input', calculatePrice);
+    gstInput.addEventListener('input', calculatePrice);
+</script>
+
+{% endblock %}

@@ -24,6 +24,7 @@
 
     <!-- Icons css -->
     <link href="{% static 'assets/css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
 
     <!-- Django Messages Toast Styles -->
     <style>
@@ -187,7 +188,7 @@
         <div class="sidenav-menu">
 
             <!-- Brand Logo -->
-            <a href="index.html" class="logo">
+            <a href="{% url 'branch:home' %}" class="logo">
                 <span class="logo-light">
                     <span class="logo-lg"><img src="{% static 'assets/images/logo.png' %}" alt="logo"></span>
                     <span class="logo-sm text-center"><img src="{% static 'assets/images/logo-sm.png' %}" alt="small logo"></span>
@@ -214,6 +215,9 @@
                 <!--- Sidenav Menu -->
                 <ul class="side-nav">
 
+                    <!-- ============================================================ -->
+                    <!-- DASHBOARD -->
+                    <!-- ============================================================ -->
                     <li class="side-nav-item">
                         <a href="{% url 'branch:home' %}" class="side-nav-link">
                             <span class="menu-icon"><i class="ti ti-dashboard"></i></span>
@@ -222,46 +226,166 @@
                         </a>
                     </li>
 
-                    <li class="side-nav-item">
-                        <a data-bs-toggle="collapse" href="#sidebarCustomer" aria-expanded="false" aria-controls="sidebarCustomer" class="side-nav-link">
-                            <span class="menu-icon"><i class="ti ti-users"></i></span>
-                            <span class="menu-text">Masters</span>
-                            <span class="menu-arrow"></span>
-                        </a>
-                        <div class="collapse" id="sidebarCustomer">
-                            <ul class="sub-menu">
-                                <li class="side-nav-item">
-                                    <a href="{% url 'branch:customer_types' %}" class="side-nav-link">
-                                        <span class="menu-text">Customer_types</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
+                    <li class="side-nav-title mt-2">Operations</li>
 
+                    <!-- ============================================================ -->
+                    <!-- CUSTOMERS -->
+                    <!-- ============================================================ -->
                     <li class="side-nav-item">
-                        <a data-bs-toggle="collapse" href="#sidebarCustomer" aria-expanded="false" aria-controls="sidebarCustomer" class="side-nav-link">
+                        <a data-bs-toggle="collapse" href="#sidebarCustomers" aria-expanded="false" aria-controls="sidebarCustomers" class="side-nav-link">
                             <span class="menu-icon"><i class="ti ti-users"></i></span>
-                            <span class="menu-text">Customer</span>
+                            <span class="menu-text"> Customers </span>
                             <span class="menu-arrow"></span>
                         </a>
-                        <div class="collapse" id="sidebarCustomer">
+                        <div class="collapse" id="sidebarCustomers">
                             <ul class="sub-menu">
                                 <li class="side-nav-item">
                                     <a href="{% url 'branch:customer' %}" class="side-nav-link">
-                                        <span class="menu-text">Customers</span>
+                                        <span class="menu-text">All Customers</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{% url 'branch:customer_register' %}" class="side-nav-link">
+                                        <span class="menu-text">Add Customer</span>
                                     </a>
                                 </li>
                             </ul>
                         </div>
                     </li>
 
+                    <!-- ============================================================ -->
+                    <!-- VEHICLES -->
+                    <!-- ============================================================ -->
+                    <li class="side-nav-item">
+                        <a data-bs-toggle="collapse" href="#sidebarVehicles" aria-expanded="false" aria-controls="sidebarVehicles" class="side-nav-link">
+                            <span class="menu-icon"><i class="ti ti-car"></i></span>
+                            <span class="menu-text"> Vehicles </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarVehicles">
+                            <ul class="sub-menu">
+                                <li class="side-nav-item">
+                                    <a href="{% url 'branch:vehicle_list' %}" class="side-nav-link">
+                                        <span class="menu-text">All Vehicles</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{% url 'branch:vehicle_create' %}" class="side-nav-link">
+                                        <span class="menu-text">Add Vehicle</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- ============================================================ -->
+                    <!-- EMPLOYEES -->
+                    <!-- ============================================================ -->
+                    <li class="side-nav-item">
+                        <a data-bs-toggle="collapse" href="#sidebarEmployees" aria-expanded="false" aria-controls="sidebarEmployees" class="side-nav-link">
+                            <span class="menu-icon"><i class="ti ti-users-group"></i></span>
+                            <span class="menu-text"> Employees </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarEmployees">
+                            <ul class="sub-menu">
+                                <li class="side-nav-item">
+                                    <a href="{% url 'branch:employee_list' %}" class="side-nav-link">
+                                        <span class="menu-text">All Employees</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{% url 'branch:employee_create' %}" class="side-nav-link">
+                                        <span class="menu-text">Add Employee</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="side-nav-item">
+                        <a data-bs-toggle="collapse" href="#sidebarAppointments" aria-expanded="false" aria-controls="sidebarAppointments" class="side-nav-link">
+                            <span class="menu-icon"><i class="ti ti-calendar-event"></i></span>
+                            <span class="menu-text"> Appointments </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarAppointments">
+                            <ul class="sub-menu">
+                                <li class="side-nav-item">
+                                    <a href="{% url 'branch:appointment_list' %}" class="side-nav-link">
+                                        <span class="menu-text">All Appointments</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{% url 'branch:appointment_create' %}" class="side-nav-link">
+                                        <span class="menu-text">Book Appointment</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="side-nav-item">
+                        <a data-bs-toggle="collapse" href="#sidebarServiceJobs" aria-expanded="false" aria-controls="sidebarServiceJobs" class="side-nav-link">
+                            <span class="menu-icon"><i class="ti ti-clipboard-list"></i></span>
+                            <span class="menu-text"> Service Jobs </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarServiceJobs">
+                            <ul class="sub-menu">
+                                <li class="side-nav-item">
+                                    <a href="{% url 'branch:service_job_list' %}" class="side-nav-link">
+                                        <span class="menu-text">All Jobs</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{% url 'branch:service_job_create' %}" class="side-nav-link">
+                                        <span class="menu-text">New Service Job</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="side-nav-title mt-2">Masters</li>
+
+                    <li class="side-nav-item">
+                        <a data-bs-toggle="collapse" href="#sidebarMasters" aria-expanded="false" aria-controls="sidebarMasters" class="side-nav-link">
+                            <span class="menu-icon"><i class="ti ti-settings"></i></span>
+                            <span class="menu-text"> Masters </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarMasters">
+                            <ul class="sub-menu">
+                                <li class="side-nav-item">
+                                    <a href="{% url 'branch:customer_types' %}" class="side-nav-link">
+                                        <span class="menu-text">Customer Types</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{% url 'branch:department_list' %}" class="side-nav-link">
+                                        <span class="menu-text">Departments</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{% url 'branch:stock_item_list' %}" class="side-nav-link">
+                                        <span class="menu-text">Stock Items</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- ============================================================ -->
+                    <!-- LOGOUT -->
+                    <!-- ============================================================ -->
+                    <li class="side-nav-title mt-2">Account</li>
+
                     <li class="side-nav-item">
                         <a href="{% url 'dealership:logout_dealership' %}" class="side-nav-link">
-                            <span class="menu-icon"><i class="ti ti-calendar-filled"></i></span>
+                            <span class="menu-icon"><i class="ti ti-logout"></i></span>
                             <span class="menu-text"> Logout </span>
                         </a>
                     </li>
+
                 </ul>
 
                 <div class="clearfix"></div>
@@ -305,102 +429,7 @@
                         <button type="submit" class="ms-auto btn btn-sm btn-primary shadow-none">⌘K</span>
                     </div>
 
-                    <!-- Mega Menu Dropdown -->
-                    <div class="topbar-item d-none d-md-flex">
-                        <div class="dropdown">
-                            <a href="#" class="topbar-link btn btn-link px-2 dropdown-toggle drop-arrow-none fw-medium" data-bs-toggle="dropdown" data-bs-trigger="hover" data-bs-offset="0,24" aria-haspopup="false" aria-expanded="false">
-                                Pages <i class="ti ti-chevron-down ms-1"></i>
-                            </a>
-
-                            <div class="dropdown-menu dropdown-menu-xxl p-0">
-                                <div class="row g-0">
-                                    <div class="col-md-4">
-                                        <div class="p-3">
-                                            <h5 class="mb-2 fw-semibold">UI Components</h5>
-                                            <ul class="list-unstyled megamenu-list">
-                                                <li>
-                                                    <a href="#!">Widgets</a>
-                                                </li>
-                                                <li>
-                                                    <a href="extended-dragula.html">Dragula</a>
-                                                </li>
-                                                <li>
-                                                    <a href="ui-dropdowns.html">Dropdowns</a>
-                                                </li>
-                                                <li>
-                                                    <a href="extended-ratings.html">Ratings</a>
-                                                </li>
-                                                <li>
-                                                    <a href="extended-sweetalerts.html">Sweet Alerts</a>
-                                                </li>
-                                                <li>
-                                                    <a href="extended-scrollbar.html">Scrollbar</a>
-                                                </li>
-                                                <li>
-                                                    <a href="form-range-slider.html">Range Slider</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-4">
-                                        <div class="p-3">
-                                            <h5 class="mb-2 fw-semibold">Applications</h5>
-                                            <ul class="list-unstyled megamenu-list">
-                                                <li>
-                                                    <a href="apps-ecommerce-products.html">eCommerce Pages</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#!">Hospital</a>
-                                                </li>
-                                                <li>
-                                                    <a href="apps-email.html">Email</a>
-                                                </li>
-                                                <li>
-                                                    <a href="apps-calendar.html">Calendar</a>
-                                                </li>
-                                                <li>
-                                                    <a href="#!">Kanban Board</a>
-                                                </li>
-                                                <li>
-                                                    <a href="apps-invoices.html">Invoice Management</a>
-                                                </li>
-                                                <li>
-                                                    <a href="pages-pricing.html">Pricing</a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-4 bg-light bg-opacity-50">
-                                        <div class="p-3">
-                                            <h5 class="mb-2 fw-semibold">Extra Pages</h5>
-                                            <ul class="list-unstyled megamenu-list">
-                                                <li>
-                                                    <a href="javascript:void(0);">Left Sidebar with User</a>
-                                                </li>
-                                                <li>
-                                                    <a href="javascript:void(0);">Menu Collapsed</a>
-                                                </li>
-                                                <li>
-                                                    <a href="javascript:void(0);">Small Left Sidebar</a>
-                                                </li>
-                                                <li>
-                                                    <a href="javascript:void(0);">New Header Style</a>
-                                                </li>
-                                                <li>
-                                                    <a href="javascript:void(0);">My Account</a>
-                                                </li>
-                                                <li>
-                                                    <a href="pages-coming-soon.html">Maintenance & Coming Soon</a>
-                                                </li>
-                                            </ul>
-                                        </div> <!-- end .bg-light-->
-                                    </div> <!-- end col-->
-                                </div> <!-- end row-->
-                            </div> <!-- .dropdown-menu-->
-                        </div> <!-- .dropdown-->
-                    </div> <!-- end topbar-item -->
+                   
                 </div>
 
                 <div class="d-flex align-items-center gap-2">
@@ -1090,18 +1119,150 @@
         </div>
 
     </div>
+    <!-- Vendor JS -->
+<script src="{% static 'assets/js/vendor.min.js' %}"></script>
 
-    <!-- Vendor js -->
-    <script src="{% static 'assets/js/vendor.min.js' %}"></script>
+<!-- App JS -->
+<script src="{% static 'assets/js/app.js' %}"></script>
 
-    <!-- App js -->
-    <script src="{% static 'assets/js/app.js' %}"></script>
+<!-- ApexCharts -->
+<script src="{% static 'assets/vendor/apexcharts/apexcharts.min.js' %}"></script>
 
-    <!-- Apex Chart js -->
-    <script src="{% static 'assets/vendor/apexcharts/apexcharts.min.js' %}"></script>
+<!-- Dashboard JS -->
+<script src="{% static 'assets/js/pages/dashboard-sales.js' %}"></script>
 
-    <!-- Projects Analytics Dashboard App js -->
-    <script src="{% static 'assets/js/pages/dashboard-sales.js' %}"></script>
+<!-- Tom Select: Load AFTER vendor scripts -->
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+    <script>
+
+(function () {
+    'use strict';
+
+    const DEFAULT_OPTIONS = {
+        placeholder: 'Search...',
+        allowEmptyOption: true,
+        maxOptions: 1000,
+        create: false,
+        closeAfterSelect: true,
+
+        score: function (search) {
+            const term = (search || '').trim().toLowerCase();
+
+            if (!term) {
+                return function () {
+                    return 1;
+                };
+            }
+
+            return function (item) {
+                const text = (item.text || '').toLowerCase();
+
+                if (!text.includes(term)) return 0;
+
+                if (text === term) return 1000;
+                if (text.startsWith(term)) return 500;
+
+                return 100;
+            };
+        }
+    };
+
+    // Initialize a single select
+    function initializeSelect(select) {
+
+        if (!(select instanceof HTMLSelectElement)) return;
+
+        // Prevent duplicate initialization
+        if (select.tomselect) return;
+
+        // Allow individual selects to opt out
+        if (select.dataset.searchable === 'false') return;
+
+        const config = { ...DEFAULT_OPTIONS };
+
+        const firstOption = select.options[0];
+
+        if (firstOption && firstOption.value === '') {
+            config.placeholder = firstOption.textContent.trim() || 'Search...';
+        }
+
+        // Single or multiple select
+        config.maxItems = select.multiple ? null : 1;
+
+        // Read custom data-ts-* options
+        Object.keys(select.dataset).forEach(key => {
+
+            if (!key.startsWith('ts')) return;
+
+            const optionName =
+                key.charAt(2).toLowerCase() + key.slice(3);
+
+            let value = select.dataset[key];
+
+            if (value === 'true') value = true;
+            else if (value === 'false') value = false;
+            else if (value !== '' && !isNaN(value)) {
+                value = Number(value);
+            }
+
+            config[optionName] = value;
+        });
+
+        try {
+
+            new TomSelect(select, config);
+
+            console.log('TomSelect initialized:', select);
+
+        } catch (error) {
+
+            console.error('TomSelect initialization failed:', select, error);
+
+        }
+    }
+
+    // Initialize all selects
+    function initializeAllSelects(root = document) {
+
+        if (root instanceof HTMLSelectElement) {
+            initializeSelect(root);
+        }
+
+        root.querySelectorAll('select').forEach(initializeSelect);
+    }
+
+    // Expose globally for dynamically added elements
+    window.initSearchableSelects = initializeAllSelects;
+
+    // Initialize existing selects
+    initializeAllSelects();
+
+    // Observe dynamically added selects
+    const observer = new MutationObserver(function (mutations) {
+
+        mutations.forEach(function (mutation) {
+
+            mutation.addedNodes.forEach(function (node) {
+
+                if (node.nodeType !== Node.ELEMENT_NODE) return;
+
+                initializeAllSelects(node);
+
+            });
+
+        });
+
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+})();
+
+</script>
 
     <!-- Django Messages Toast Script -->
     <script>

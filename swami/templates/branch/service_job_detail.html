@@ -1,0 +1,733 @@
+
+{% extends "branch/layout.html" %}
+{% block content %}
+
+<div class="page-content">
+    <div class="page-container">
+
+        <!-- PAGE HEADER -->
+        <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
+            <div class="flex-grow-1">
+                <h4 class="fs-18 text-uppercase fw-bold mb-0">
+                    Service Job Details
+                </h4>
+            </div>
+            <div class="text-end">
+                <ol class="breadcrumb m-0 py-0">
+                    <li class="breadcrumb-item">Boron</li>
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'branch:service_job_list' %}">
+                            Service Jobs
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active">
+                        {{ job.job_card_number }}
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- MESSAGES -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="row">
+
+            <!-- LEFT SIDEBAR -->
+            <div class="col-xl-4 col-lg-5">
+
+                <div class="card">
+                    <div class="card-body text-center">
+
+                        <div class="avatar-xl mx-auto mb-3">
+                            <span class="avatar-title bg-primary-subtle text-primary rounded-circle">
+                                <i class="ti ti-clipboard-list fs-40"></i>
+                            </span>
+                        </div>
+
+                        <h4 class="mb-1">{{ job.job_card_number }}</h4>
+
+                        <p class="text-muted mb-2">
+                            <i class="ti ti-calendar me-1"></i>
+                            Created {{ job.created_at|date:"d M Y" }}
+                        </p>
+
+                        <div class="mb-3">
+                            {% if job.status == 3 %}
+                                <span class="badge bg-success-subtle text-success">
+                                    Completed
+                                </span>
+                            {% elif job.status == 4 %}
+                                <span class="badge bg-danger-subtle text-danger">
+                                    Cancelled
+                                </span>
+                            {% elif job.status == 2 %}
+                                <span class="badge bg-warning-subtle text-warning">
+                                    In Progress
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary-subtle text-secondary">
+                                    Open
+                                </span>
+                            {% endif %}
+
+                            {% if job.priority == 3 %}
+                                <span class="badge bg-danger-subtle text-danger">
+                                    High
+                                </span>
+                            {% elif job.priority == 2 %}
+                                <span class="badge bg-warning-subtle text-warning">
+                                    Medium
+                                </span>
+                            {% else %}
+                                <span class="badge bg-info-subtle text-info">
+                                    Low
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-flex justify-content-center gap-2">
+                            <a href="{% url 'branch:service_job_edit' job.id %}"
+                               class="btn btn-primary btn-sm">
+                                <i class="ti ti-pencil me-1"></i>Edit
+                            </a>
+                            <a href="{% url 'branch:service_job_invoice' job.id %}"
+                               class="btn btn-primary btn-sm">
+                                <i class="ti ti-pencil me-1"></i>Invoice
+                            </a>
+
+                            <a href="{% url 'branch:service_job_list' %}"
+                               class="btn btn-light btn-sm">
+                                <i class="ti ti-arrow-left me-1"></i>Back
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- TECHNICIAN -->
+                    <div class="card-body border-top border-dashed">
+
+                        <h5 class="fs-15 fw-bold mb-3">Technician</h5>
+
+                        <ul class="list-unstyled mb-0">
+
+                            <li class="mb-3 d-flex">
+                                <i class="ti ti-user-check text-primary fs-18 me-2"></i>
+                                <div>
+                                    <div class="text-muted fs-12">Name</div>
+                                    <div class="fw-medium">
+                                        {{ job.technitian_id.name }}
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="mb-3 d-flex">
+                                <i class="ti ti-briefcase text-primary fs-18 me-2"></i>
+                                <div>
+                                    <div class="text-muted fs-12">Designation</div>
+                                    <div class="fw-medium">
+                                        {{ job.technitian_id.designation|default:"—" }}
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="d-flex">
+                                <i class="ti ti-phone text-primary fs-18 me-2"></i>
+                                <div>
+                                    <div class="text-muted fs-12">Phone</div>
+                                    <div class="fw-medium">
+                                        {{ job.technitian_id.phone_primary|default:"—" }}
+                                    </div>
+                                </div>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <!-- TIMESTAMPS -->
+                    <div class="card-body border-top border-dashed bg-light bg-opacity-25">
+
+                        <div class="d-flex justify-content-between fs-13">
+                            <span class="text-muted">Created:</span>
+                            <span>{{ job.created_at|date:"d M Y, H:i" }}</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between fs-13 mt-1">
+                            <span class="text-muted">Updated:</span>
+                            <span>{{ job.updated_at|date:"d M Y, H:i" }}</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="col-xl-8 col-lg-7">
+
+                <!-- JOB DETAILS -->
+                <div class="card">
+
+                    <div class="card-header border-bottom border-dashed">
+                        <h4 class="header-title mb-0">Job Details</h4>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        Job Card Number
+                                    </div>
+                                    <div class="fw-semibold fs-15">
+                                        {{ job.job_card_number }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        Appointment
+                                    </div>
+
+                                    <a href="{% url 'branch:appointment_detail' job.appointment_id.id %}"
+                                       class="fw-semibold text-reset">
+                                        #{{ job.appointment_id.id }}
+                                    </a>
+
+                                    <div class="text-muted fs-12 mt-1">
+                                        {{ job.appointment_id.appointment_date|date:"d M Y" }}
+                                        · {{ job.appointment_id.service_type }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        Vehicle
+                                    </div>
+                                    <div class="fw-semibold">
+                                        {{ job.appointment_id.vehicle_id.make }}
+                                        {{ job.appointment_id.vehicle_id.model }}
+                                    </div>
+                                    <div class="text-muted fs-12 mt-1">
+                                        {{ job.appointment_id.vehicle_id.registration_number }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        Customer
+                                    </div>
+                                    <div class="fw-semibold">
+                                        {{ job.appointment_id.customer_id.name }}
+                                    </div>
+                                    <div class="text-muted fs-12 mt-1">
+                                        {{ job.appointment_id.customer_id.phone_primary }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        Opening KM
+                                    </div>
+                                    <div class="fw-semibold">
+                                        {{ job.opening_km|default:"—" }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        Closing KM
+                                    </div>
+                                    <div class="fw-semibold">
+                                        {{ job.closing_km|default:"—" }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="border rounded p-3 h-100">
+                                    <div class="text-muted fs-12 mb-1">
+                                        Fuel Level
+                                    </div>
+                                    <div class="fw-semibold">
+                                        {{ job.fuel_level|default:"—" }}
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- CUSTOMER COMPLAINT -->
+                        <div class="mt-3">
+                            <div class="border rounded p-3">
+                                <div class="text-muted fs-12 mb-1">
+                                    <i class="ti ti-message-2 me-1"></i>
+                                    Customer Complaint
+                                </div>
+
+                                {% if job.appointment_id.customer_complaint %}
+                                    {{ job.appointment_id.customer_complaint|linebreaksbr }}
+                                {% else %}
+                                    <span class="text-muted">
+                                        No complaint recorded.
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ================================= -->
+                <!-- ITEMS USED DURING SERVICE -->
+                <!-- ================================= -->
+
+                <div class="card">
+
+                    <div class="card-header border-bottom border-dashed d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <h4 class="header-title mb-1">
+                                <i class="ti ti-package me-1"></i>
+                                Items Used During Service
+                            </h4>
+                            <p class="text-muted fs-12 mb-0">
+                                Spare parts and consumables used in this job.
+                            </p>
+                        </div>
+
+                        <span class="badge bg-primary-subtle text-primary">
+                            {{ job.jobs.count }} Items
+                        </span>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <!-- EXISTING ITEMS -->
+                        <h5 class="fs-14 fw-bold mb-3">
+                            Used Items
+                        </h5>
+
+                        <div class="table-responsive">
+
+                            <table class="table table-bordered table-hover align-middle">
+
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Item</th>
+                                        <th class="text-end">Qty</th>
+                                        <th class="text-end">Price</th>
+                                        <th class="text-end">GST</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    {% for used_item in job.jobs.all %}
+
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+
+                                        <td>
+                                            <div class="fw-semibold">
+                                                {{ used_item.item.name }}
+                                            </div>
+                                        </td>
+
+                                        <td class="text-end">
+                                            {{ used_item.qty }}
+                                        </td>
+
+                                        <td class="text-end">
+                                            ₹{{ used_item.price }}/{{ used_item.item.unit }}
+                                        </td>
+                                        <td class="text-end">
+                                            {{ used_item.item.gstpercentage }}%
+                                        </td>
+
+                                        <td class="text-end fw-semibold">
+                                            ₹{{ used_item.amount|floatformat:2 }}
+                                        </td>
+                                    </tr>
+
+                                    {% empty %}
+
+                                    <tr>
+                                        <td colspan="6"
+                                            class="text-center text-muted py-4">
+                                            <i class="ti ti-package fs-24 d-block mb-2"></i>
+                                            No items added yet.
+                                        </td>
+                                    </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                                {% if job.jobs.exists %}
+                                <tfoot class="table-light">
+                                    <tr>
+                                        <th colspan="5" class="text-end">
+                                            Total Used Items
+                                        </th>
+                                        <th class="text-end">
+                                            ₹{{ job.amount|floatformat:2 }}
+                                        </th>
+                                    </tr>
+                                </tfoot>
+                                {% endif %}
+
+                            </table>
+
+                        </div>
+                        {% if job.status == 2 %}
+                        <hr class="border-dashed my-4">
+
+                        <!-- ADD ITEMS FORM -->
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <div>
+                                <h5 class="fs-14 fw-bold mb-1">
+                                    Add New Items
+                                </h5>
+                                <p class="text-muted fs-12 mb-0">
+                                    Select stock items used during this service.
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-soft-primary btn-sm"
+                                    onclick="addItemRow()">
+                                <i class="ti ti-plus me-1"></i>
+                                Add Row
+                            </button>
+
+                        </div>
+
+                        <form method="POST"
+                              action="{% url 'branch:service_job_detail' job.id %}">
+
+                            {% csrf_token %}
+
+                            <div class="table-responsive">
+
+                                <table class="table table-bordered align-middle">
+
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th style="min-width:200px;">
+                                                Stock Item
+                                            </th>
+                                            <th style="min-width:110px;">
+                                                Quantity
+                                            </th>
+                                            <th style="min-width:130px;">
+                                                Unit Price</br>
+                                                <small style="opacity: 50%;">excluding gst</small>
+                                            </th>
+                                            <th style="min-width:130px;">
+                                                Amount
+                                            </th>
+                                            <th style="width:60px;">
+                                                Action
+                                            </th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="serviceItemRows">
+
+                                        <tr class="service-item-row">
+
+                                            <td>
+                                                <select name="item_id[]"
+                                                        class="form-select item-select"
+                                                        required>
+
+                                                    <option value="">
+                                                        Select Stock Item
+                                                    </option>
+
+                                                    {% for stock in stock_items %}
+                                                        <option value="{{ stock.id }}">
+                                                            {{ stock.name }}
+                                                        </option>
+                                                    {% endfor %}
+
+                                                </select>
+                                            </td>
+
+                                            <td>
+                                                <input type="number"
+                                                       name="qty[]"
+                                                       class="form-control item-qty"
+                                                       min="0.01"
+                                                       step="0.01"
+                                                       placeholder="Qty"
+                                                       required>
+                                            </td>
+
+                                            <td>
+                                                <input type="number"
+                                                       name="price[]"
+                                                       class="form-control item-price"
+                                                       min="0"
+                                                       step="0.01"
+                                                       placeholder="Price"
+                                                       required>
+                                            </td>
+
+                                            <td>
+                                                <input type="text"
+                                                       class="form-control item-amount"
+                                                       value="0.00"
+                                                       readonly>
+                                            </td>
+
+                                            <td class="text-center">
+                                                <button type="button"
+                                                        class="btn btn-soft-danger btn-sm"
+                                                        onclick="removeItemRow(this)">
+                                                    <i class="ti ti-trash"></i>
+                                                </button>
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                                <!--
+                                    Keep a pristine row template outside the table.
+                                    Do not clone an existing row because Tom Select modifies
+                                    the select's DOM when it initializes.
+                                -->
+                                <template id="serviceItemRowTemplate">
+                                    <tr class="service-item-row">
+                                        <td>
+                                            <select name="item_id[]"
+                                                    class="form-select item-select"
+                                                    required>
+                                                <option value="">Select Stock Item</option>
+                                                {% for stock in stock_items %}
+                                                    <option value="{{ stock.id }}">{{ stock.name }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <input type="number"
+                                                   name="qty[]"
+                                                   class="form-control item-qty"
+                                                   min="0.01"
+                                                   step="0.01"
+                                                   placeholder="Qty"
+                                                   required>
+                                        </td>
+                                        <td>
+                                            <input type="number"
+                                                   name="price[]"
+                                                   class="form-control item-price"
+                                                   min="0"
+                                                   step="0.01"
+                                                   placeholder="Price"
+                                                   required>
+                                        </td>
+                                        <td>
+                                            <input type="text"
+                                                   class="form-control item-amount"
+                                                   value="0.00"
+                                                   readonly>
+                                        </td>
+                                        <td class="text-center">
+                                            <button type="button"
+                                                    class="btn btn-soft-danger btn-sm"
+                                                    onclick="removeItemRow(this)">
+                                                <i class="ti ti-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </template>
+
+                            </div>
+
+                            <!-- TOTAL AND SAVE -->
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+
+                                <div>
+                                    <span class="text-muted fs-13">
+                                        New Items Total
+                                    </span>
+
+                                    <h4 class="fw-bold text-primary mb-0">
+                                        ₹<span id="newItemsTotal">0.00</span>
+                                    </h4>
+                                </div>
+
+                                <button type="submit"
+                                        name="add_service_items"
+                                        value="1"
+                                        class="btn btn-primary">
+
+                                    <i class="ti ti-device-floppy me-1"></i>
+                                    Save Items
+
+                                </button>
+
+                            </div>
+
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="page-container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <script>
+                        document.write(new Date().getFullYear())
+                    </script>
+                    © Boron - By Coderthemes
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+    // ADD NEW ITEM ROW
+    // Always clone the untouched template, never a Tom Select-enhanced row.
+    function addItemRow() {
+        const tbody = document.getElementById('serviceItemRows');
+        const template = document.getElementById('serviceItemRowTemplate');
+
+        if (!tbody || !template) {
+            console.error('Service item row or template was not found.');
+            return;
+        }
+
+        const newRow = template.content.firstElementChild.cloneNode(true);
+        tbody.appendChild(newRow);
+
+        // Initialize the searchable select in this newly added row.
+        if (typeof window.initSearchableSelects === 'function') {
+            window.initSearchableSelects(newRow);
+        } else if (window.TomSelect) {
+            // Fallback if the layout initializer is not available.
+            newRow.querySelectorAll('select.item-select').forEach(select => {
+                if (!select.tomselect) {
+                    new TomSelect(select, {
+                        create: false,
+                        allowEmptyOption: true,
+                        placeholder: 'Select Stock Item'
+                    });
+                }
+            });
+        }
+
+        calculateItemsTotal();
+    }
+
+
+    // REMOVE ITEM ROW
+    function removeItemRow(button) {
+
+        const tbody = document.getElementById('serviceItemRows');
+
+        const rows = tbody.querySelectorAll('.service-item-row');
+
+        if (rows.length > 1) {
+
+            button.closest('tr').remove();
+
+            calculateItemsTotal();
+
+        } else {
+
+            alert('At least one item row is required.');
+
+        }
+
+    }
+
+
+    // CALCULATE ITEM AMOUNT AND GRAND TOTAL
+    function calculateItemsTotal() {
+
+        let total = 0;
+
+        document.querySelectorAll('.service-item-row').forEach(row => {
+
+            const qty = parseFloat(
+                row.querySelector('.item-qty').value
+            ) || 0;
+
+            const price = parseFloat(
+                row.querySelector('.item-price').value
+            ) || 0;
+
+            const amount = qty * price;
+
+            row.querySelector('.item-amount').value =
+                amount.toFixed(2);
+
+            total += amount;
+
+        });
+
+        document.getElementById('newItemsTotal').textContent =
+            total.toFixed(2);
+
+    }
+
+
+    // LISTEN FOR QUANTITY AND PRICE CHANGES
+    document.addEventListener('input', function(event) {
+
+        if (
+            event.target.matches('.item-qty') ||
+            event.target.matches('.item-price')
+        ) {
+
+            calculateItemsTotal();
+
+        }
+
+    });
+
+</script>
+
+{% endblock %}

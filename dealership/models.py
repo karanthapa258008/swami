@@ -1,4 +1,6 @@
 from django.db import models
+from decimal import Decimal
+from django.db import models
 
 # Create your models here.
 
@@ -99,6 +101,10 @@ class Customer(models.Model):
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
 
+     # ... purane fields same ...
+    photo = models.ImageField(upload_to="customer/photos", null=True, blank=True)
+    password = models.CharField(max_length=255, null=True, blank=True)
+
     def __str__(self):
         return self.name
 
@@ -155,7 +161,7 @@ class vehicle(models.Model):
     customer_id=models.ForeignKey(Customer, on_delete=models.CASCADE, related_name="vehicles")
     branch_id=models.ForeignKey(Branch, on_delete=models.CASCADE, related_name="vehicles")
     vin_number=models.CharField(max_length=255, unique=True)
-    registration_number=models.CharField(max_length=255, unique=True)
+    registration_number=models.CharField(max_length=255, unique=True) #ye hai
     chassis_number=models.CharField(max_length=255, unique=True)
     engine_number=models.CharField(max_length=255, unique=True)
     registration_date=models.DateField()
@@ -173,6 +179,9 @@ class vehicle(models.Model):
     is_active=models.IntegerField(default=1)
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
+
+    # ... purane fields same ...
+    image = models.ImageField(upload_to="vehicle/images", null=True, blank=True)
 
     def __str__(self):
         return self.make + " " + self.model
@@ -232,4 +241,109 @@ class vehicle_documents(models.Model):
 
     def __str__(self):
         return self.document_type
+
+
+class service_apointment(models.Model):
+    vehicle_id=models.ForeignKey(vehicle, on_delete=models.CASCADE, related_name="appointment_jobs")
+    customer_id=models.ForeignKey(Customer, on_delete=models.CASCADE, related_name="appointment_jobs")
+    branch_id=models.ForeignKey(Branch, on_delete=models.CASCADE, related_name="appointment_jobs")
+    service_adviser=models.ForeignKey(employee, on_delete=models.CASCADE, related_name="appointment_jobs")
+    appointment_date=models.DateField()
+    appointment_time=models.TimeField()
+    service_type=models.CharField(max_length=255)   
+    customer_complaint=models.TextField()
+    status=models.CharField(max_length=255)
+    created_at=models.DateField()
+    updates_at=models.DateField()
+
+
+class ServiceJob(models.Model):
+    job_card_number = models.CharField(max_length=255, unique=True)
+    technitian_id=models.ForeignKey(employee, on_delete=models.CASCADE, related_name="service_jobs")
+    appointment_id=models.ForeignKey(service_apointment, on_delete=models.CASCADE, related_name="service_job")
+    opening_km=models.CharField(max_length=255)
+    closing_km=models.CharField(max_length=255)
+    fuel_level=models.CharField(max_length=255)
+    status=models.IntegerField()
+    priority=models.IntegerField()
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+
+class StockItems(models.Model):
+    name=models.CharField(max_length=255)
+    price=models.DecimalField(max_digits=10, decimal_places=2)
+    gstpercentage=models.IntegerField()
+    unit=models.CharField(max_length=255)
+    description=models.TextField(null=True)
+    createdat=models.DateTimeField(auto_now_add=True)
+    updatedat=models.DateTimeField(auto_now=True)
+    itemtype=models.CharField(max_length=255, default="goods")
+
+    @property
+    def gst_amount(self):
+        return self.price * Decimal(self.gstpercentage) / Decimal('100')
+
+    @property
+    def total_price(self):
+        return self.price + self.gst_amount
+
+class stockInventory(models.Model):
+    itemid=models.ForeignKey(StockItems, on_delete=models.CASCADE, related_name="stockitems")
+    availablestock=models.DecimalField(max_digits=10, decimal_places=2)
+    updatedat=models.DateTimeField(auto_now=True)
+
+class servicejobitems(models.Model):
+    jobcard=models.ForeignKey(ServiceJob, on_delete=models.CASCADE, related_name="jobs")
+    item=models.ForeignKey(StockItems, on_delete=models.CASCADE, related_name="items")
+    qty=models.DecimalField(max_digits=10, decimal_places=2)
+    price=models.DecimalField(max_digits=10, decimal_places=2)
+    created_at=models.DateTimeField(auto_now_add=True)
+    @property
+    def amount(self):
+        return self.price * self.qty
+
+# Notification
+
+class Notification(models.Model):
+    NOTIF_TYPES = [
+        ("appointment", "Service Appointment"),
+        ("service_job", "Service Job"),
+        ("billing", "Service Bill"),
+        ("insurance", "Insurance Expiry"),
+        ("warranty", "Warranty Expiry"),
+        ("document", "Document Alert"),
+        ("general", "General"),
+    ]
+
+    customer = models.ForeignKey(Customer,on_delete=models.CASCADE,related_name="notifications",)
+    title = models.CharField(max_length=255)
+    message = models.TextField()
+    notif_type = models.CharField(max_length=50, choices=NOTIF_TYPES, default="general")
+    reference_id = models.IntegerField(null=True, blank=True)
+    is_read = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.customer.name} - {self.title}"
+
+
+def create_customer_notification(customer, title, message, notif_type="general", reference_id=None):
+    if customer is None:
+        return None
+
+    already_exists = Notification.objects.filter(customer=customer,title=title,notif_type=notif_type,reference_id=reference_id,).exists()
+    if already_exists:
+        return None
+
+    return Notification.objects.create(
+        customer=customer,
+        title=title,
+        message=message,
+        notif_type=notif_type,
+        reference_id=reference_id,
+    )
 
